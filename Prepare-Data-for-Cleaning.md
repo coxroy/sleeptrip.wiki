@@ -45,9 +45,41 @@ _elec_ typically looks something like this:
 
 It is critical that _elec.label_ and _data.label_ are identical (reflecting the same channels). Also note how the first dimension of _elec_'s _chanpos/chantype/chanunit/elecpos/label_ fields (11) matches that of _elec.label_ (and _data.label_).
 
-Generating a proper _elec_ structure may require some steps. While FieldTrip offers functionality to read in channel coordinates from various EEG file formats (see [ft_read_sens](https://github.com/fieldtrip/fieldtrip/blob/master/fileio/ft_read_sens.m)), FieldTrip may not accommodate your specific format, or your EEG file may not contain accurate (or any) channel information. In case you have your coordinates elsewhere in custom format (e.g., txt, csv, xls), there is no straightforward import functionality. Finally, your _elec_ structure may not accurately reflect your _data_ after removal of unnecessary channels, rereferencing, reordering, and so on.
+Generating a proper _elec_ structure may require some steps. While FieldTrip offers functionality to read in channel coordinates from various EEG file formats (see [ft_read_sens](https://github.com/fieldtrip/fieldtrip/blob/master/fileio/ft_read_sens.m)), FieldTrip may not accommodate your specific format, or your EEG file may not contain accurate (or any) channel information. In case you have your coordinates elsewhere (e.g., txt, csv, xls), you'll have to import this information manually. FieldTrip offers no custom import functionality. Next, coordinate systems differ between  Finally, your _elec_ structure may not accurately reflect your _data_ after removal of unnecessary channels, rereferencing, reordering, and so on.
 
-SleepTrip offers some a 
+## Matching _elec_ to _data_
+
+In case the channels in _data_ are a subset of the channels contained in _elec_, the function _st_match_elec_to_data_ produces a new _elec_ structure matching the channels in _data_. This only works if ALL channel labels in _data_ can be found in _elec_, otherwise _elec_reduced_ will be empty.
+
+> elec_reduced=st_match_elec_to_data(elec_original,data)
+
+> [data.label elec_reduced.label]
+
+>   15×2 cell array
+
+>     {'E36'  }    {'E36'  }
+>     {'E21'  }    {'E21'  }
+>     {'E224' }    {'E224' }
+>     {'E59'  }    {'E59'  }
+>     {'E1001'}    {'E1001'}
+>     {'E183' }    {'E183' }
+>     {'E87'  }    {'E87'  }
+>     {'E101' }    {'E101' }
+>     {'E153' }    {'E153' }
+>     {'E116' }    {'E116' }
+>     {'E150' }    {'E150' }
+>     {'E94'  }    {'E94'  }
+>     {'E83'  }    {'E83'  }
+>     {'E190' }    {'E190' }
+>     {'E191' }    {'E191' }
+
+## Verifying channel coordinates
+
+Use the function _st_plot_elec_ to check that an _elec_'s channel information results in correctly drawn topographical plots within FieldTrip/SleepTrip. As mentioned, coordinate systems vary, and columns in _elec.chanpos_ (reflecting X/Y/Z coordinates) may need to be swapped, multiplied by -1, and so on.
+
+> st_plot_elec(elec)
+
+![drawing]<img src="(https://user-images.githubusercontent.com/26691793/194934146-d402d5e3-b762-4816-ae8b-424cfd181bc6.jpg)" alt="drawing" width="200"/>
 
 ## _scoring_ [recommended]
 
