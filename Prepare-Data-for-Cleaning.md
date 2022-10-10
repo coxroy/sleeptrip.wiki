@@ -1,17 +1,50 @@
-Before cleaning can commence, a few pieces of information need to be assembled and loaded into Matlab's memory. Specifically, the following are needed:
+Before cleaning can commence, several pieces of information need to be assembled and loaded into Matlab's memory. Specifically, the following variables are needed:
 
-### _data_ [required]
+## _data_ [required]
 
-FieldTrip structure containing continuous data, typically read in using _ft_preprocessing_ (see Fieldtrip tutorial page [https://www.fieldtriptoolbox.org/tutorial/continuous/](https://www.fieldtriptoolbox.org/tutorial/continuous/)).
+FieldTrip structure containing continuous data, typically read in using _ft_preprocessing_ (see [https://www.fieldtriptoolbox.org/tutorial/continuous/](https://www.fieldtriptoolbox.org/tutorial/continuous/)). _data_ typically looks something like this (here, 11 channels):
+
+> data = 
+
+>   struct with fields:
+
+>            hdr: [1×1 struct]
+>        fsample: 250
+>     sampleinfo: [1 9035370]
+>           elec: [1×1 struct]
+>          trial: {[11×9035370 double]}
+>           time: {[0 0.0040 0.0080 0.0120 0.0160 0.0200 0.0240 0.0280 0.0320 0.0360 0.0400 0.0440 0.0480 0.0520 0.0560 0.0600 0.0640 0.0680 … ]}
+>          label: {11×1 cell}
+>            cfg: [1×1 struct] 
+
 
 Some remarks:
 * _data_ should have undergone desired preprocessing steps (e.g., channel selection, rereference, filter, and so on) BEFORE artifact detection.
 * _data_ should NOT contain multiple trials/epochs, as data cleaning is not compatible with epoched data. (Or to be specific, only _data.trial{1}_ will ever be processed.)
 * sample rate _(data.fsample_) significantly affects time required to clean (as well as memory used). If you have very high sample rates (e.g. 500 Hz or above), consider downsampling to 250/256 Hz, which is more than adequate for most sleep EEG purposes.
 
-### _elec_ [required]
+## _elec_ [required]
 
-FieldTrip structure of channel coordinates, corresponding to data)
+FieldTrip structure of channel coordinates, matching the channels in _data_. _elec_ typically looks something like this:
 
-### recommended
-* scoring (SleepTrip structure of sleep scores, corresponding to data, typically read in using _st_read_scoring_)
+> elec = 
+
+>   struct with fields:
+
+>      chanpos: [11×3 double]
+>     chantype: {11×1 cell}
+>     chanunit: {11×1 cell}
+>      elecpos: [11×3 double]
+>        label: {11×1 cell}
+>         type: 'egi256'
+>         unit: 'cm'
+
+It is critical that _elec.label_ and _data.label_ are identical (reflecting the same channels). Also note how the first dimension of _elec_'s _chanpos/chantype/chanunit/elecpos/label_ fields (11) matches that of _elec.label_ (and _data.label_).
+
+Generating a proper _elec_ structure may require some steps. While FieldTrip offers functionality to read in channel coordinates from various EEG file formats (see [ft_read_sens](https://github.com/fieldtrip/fieldtrip/blob/master/fileio/ft_read_sens.m)), FieldTrip may not accommodate your specific format, or your EEG file may not contain accurate (or any) channel information. In case you have your coordinates elsewhere in custom format (e.g., txt, csv, xls), there is no straightforward import functionality. Finally, your _elec_ structure may not accurately reflect your _data_ after removal of unnecessary channels, rereferencing, reordering, and so on.
+
+SleepTrip offers some a 
+
+## _scoring_ [recommended]
+
+SleepTrip structure of sleep scores, corresponding to _data_, typically read in using _st_read_scoring_
