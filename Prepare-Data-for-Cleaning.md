@@ -2,7 +2,9 @@ Before cleaning can commence, several pieces of information need to be assembled
 
 ## _data_ [required]
 
-FieldTrip structure containing continuous data, typically read in using _ft_preprocessing_ (see [https://www.fieldtriptoolbox.org/tutorial/continuous/](https://www.fieldtriptoolbox.org/tutorial/continuous/)). _data_ typically looks something like this (here, 11 channels):
+_data_ is a FieldTrip structure containing continuous data, typically read in using _ft_preprocessing_ (see [https://www.fieldtriptoolbox.org/tutorial/continuous/](https://www.fieldtriptoolbox.org/tutorial/continuous/)).
+
+_data_ typically looks something like this (here, 11 channels):
 
 > data = 
 
@@ -25,7 +27,9 @@ Some remarks:
 
 ## _elec_ [required]
 
-FieldTrip structure of channel coordinates, matching the channels in _data_. _elec_ typically looks something like this:
+_elec_ is a FieldTrip structure of channel coordinates, matching the channels in _data_.
+
+_elec_ typically looks something like this:
 
 > elec = 
 
@@ -47,4 +51,4 @@ SleepTrip offers some a
 
 ## _scoring_ [recommended]
 
-SleepTrip structure of sleep scores, corresponding to _data_, typically read in using _st_read_scoring_
+_scoring_ is a SleepTrip structure of sleep scores, corresponding to _data_, typically read in using _st_read_scoring_
