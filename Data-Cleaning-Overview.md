@@ -6,7 +6,7 @@ SleepTrip offers a set of functions for fully automated artifact detection and r
 * ease-of-use and customization: setting up a cleaning pipeline should be relatively straightforward using default settings, while also allowing extensive customization of detection and repair settings
 * cleaning routines should accommodate both low- and high-density EEG setups, with acceptable processing times and memory demands even for 256-channel EEG
 
-**Important**: although the current approach appears to work satisfactorily in most cases, no claim is made that it performs "better" (however defined) than other algorithms or manual/visual cleaning, or that it performs well under all circumstances. Rather, given limitations of other algorithms and the time-consuming nature of manual cleaning, the current approach offers a fast (and reproducible) alternative that can accelerate sleep EEG analysis.
+**Important**: although the current approach appears to work satisfactorily in many cases, no claim is made that it performs "better" (however defined) than other algorithms or manual/visual cleaning, or that it performs well under all circumstances. Rather, given limitations of other algorithms and the time-consuming nature of manual cleaning, the current approach offers a fast (and reproducible) alternative that can accelerate sleep EEG analysis.
 
 # Cleaning Overview
 To clean your data the following are needed:
