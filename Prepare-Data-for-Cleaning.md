@@ -98,9 +98,9 @@ Although containing only two fields, this is sufficient for further processing.
 
 ## Matching _elec_ to _data_
 
-Even when _elec_ perfectly reflects your **RAW **_data_, it may no longer do so after removal of unnecessary channels, rereferencing, reordering, and so on. More generally, the channels in _data_ will often be a subset of the channels contained in _elec_.
+Even when _elec_ perfectly reflects your **RAW** _data_, it may no longer do so after removal of unnecessary channels, rereferencing, reordering, and so on. More generally, the channels in _data_ will often be a subset of the channels contained in _elec_.
 
-In this case, the function _st_match_elec_to_data_ produces a new _elec_ structure matching the channels in _data_. This only works if ALL channel labels in _data_ can be found in _elec_, otherwise _elec_reduced_ will be empty.
+In this case, the function _st_match_elec_to_data_ can be used to produce a new _elec_ structure matching the channels in _data_. This only works if ALL channel labels in _data_ can be found in _elec_ (no typos allowed), otherwise _elec_reduced_ will be empty.
 
 > elec_reduced=st_match_elec_to_data(elec_original,data)
 >
