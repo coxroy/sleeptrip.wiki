@@ -12,7 +12,7 @@ SleepTrip offers a set of functions for fully automated artifact detection and r
 To clean your data the following are needed:
 * EEG data (continuous, not epoched)
 * channel coordinates
-* (optional, but recommended) sleep score information
+* sleep score information (optional, but recommended)
 
 Conceptually, the following steps are performed:
 
@@ -50,7 +50,7 @@ output from artifact processing can be overlaid on (pre- or post-cleaning) EEG i
 ![ep468_discrete_repairReject_preclean](https://user-images.githubusercontent.com/26691793/194853574-b45edf90-41e4-42b6-89ff-739ea6c54ad8.PNG)
 
 ### High-level data quality
-information from the rejection and repair grids can be used to provide a high-level overview of data quality, allowing the user to monitor overall performance and/or exclude data from analysis
+* information from the rejection and repair grids can be used to provide a high-level overview of data quality, allowing the user to monitor overall performance and/or exclude data from analysis
 
 ![data_qual_HD](https://user-images.githubusercontent.com/26691793/194856348-71036165-b62e-413e-a870-55df8a3697f3.png)
 
