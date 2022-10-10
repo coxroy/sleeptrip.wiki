@@ -75,11 +75,12 @@ In case the channels in _data_ are a subset of the channels contained in _elec_,
 
 ## Verifying channel coordinates
 
-Use the function _st_plot_elec_ to check that an _elec_'s channel information results in correctly drawn topographical plots within FieldTrip/SleepTrip. As mentioned, coordinate systems vary, and columns in _elec.chanpos_ (reflecting X/Y/Z coordinates) may need to be swapped, multiplied by -1, and so on.
+Use the function _st_plot_elec_ to check that an _elec_'s channel information yields correctly drawn topographical plots within SleepTrip/FieldTrip. As mentioned, coordinate systems vary, and columns in _elec.chanpos_ (reflecting X/Y/Z coordinates) may need to be swapped, multiplied by -1, and so on.
 
 > st_plot_elec(elec)
 
-![drawing]<img src="(https://user-images.githubusercontent.com/26691793/194934146-d402d5e3-b762-4816-ae8b-424cfd181bc6.jpg)" alt="drawing" width="200"/>
+![layout_257](https://user-images.githubusercontent.com/26691793/194935067-4e9948ba-f109-4cac-a880-3504134567cc.jpg)
+
 
 ## _scoring_ [recommended]
 
