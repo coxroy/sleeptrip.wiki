@@ -56,6 +56,8 @@ Unfortunately, generating a proper _elec_ structure may require some steps and t
 
 FieldTrip offers some functionality to read in channel coordinates directly from various EEG file formats (see [ft_read_sens](https://github.com/fieldtrip/fieldtrip/blob/master/fileio/ft_read_sens.m)). However FieldTrip may not accommodate your specific format, or your EEG file may not contain accurate (or any) channel information.
 
+In case this doesn't work, we've sometimes also been lucky with _ft_read_header_, EEGlab functions, or external Matlab toolboxes 
+
 ## Getting _elec_ information from a custom file
 
 In case you have your coordinates elsewhere (e.g., txt, csv, xls), you'll have to import this information manually. Something like the code below would work for Cartesian coordinates:
