@@ -28,7 +28,7 @@ _data_ typically looks something like this (here, 11 channels):
 Some remarks:
 * _data_ should have undergone desired preprocessing steps (e.g., channel selection, rereference, filter, and so on) BEFORE artifact detection.
 * _data_ should NOT contain multiple trials/epochs, as data cleaning deos not handle epoched data.
-* sample rate _(data.fsample_) significantly affects time required to clean (as well as memory used). If you have very high sample rates (e.g. 500 Hz or above), consider downsampling to 250/256 Hz, which is more than adequate for most sleep EEG purposes. See [https://www.fieldtriptoolbox.org/faq/resampling_lowpassfilter/](https://www.fieldtriptoolbox.org/faq/resampling_lowpassfilter/).
+* sample rate _(data.fsample_) significantly affects time required to clean (as well as memory used). If you have very high sample rates (e.g. 500 Hz or above), consider downsampling to 250/256 Hz, which is more than adequate for most sleep EEG purposes (see [https://www.fieldtriptoolbox.org/faq/resampling_lowpassfilter/](https://www.fieldtriptoolbox.org/faq/resampling_lowpassfilter/)).
 
 # _elec_
 
@@ -54,13 +54,13 @@ Unfortunately, generating a proper _elec_ structure may require some steps and t
 
 ## Getting _elec_ information from an EEG file
 
-FieldTrip offers some functionality to read in channel coordinates directly from various EEG file formats (see [ft_read_sens](https://github.com/fieldtrip/fieldtrip/blob/master/fileio/ft_read_sens.m)). However FieldTrip may not accommodate your specific format, or your EEG file may not contain accurate (or any) channel information.
+FieldTrip offers some functionality to read in channel coordinates directly from various EEG file formats (see [https://github.com/fieldtrip/fieldtrip/blob/master/fileio/ft_read_sens.m](https://github.com/fieldtrip/fieldtrip/blob/master/fileio/ft_read_sens.m)). However FieldTrip may not accommodate your specific format, or your EEG file may not contain accurate (or any) channel information.
 
-In case this doesn't work, we've sometimes also been lucky with _ft_read_header_, EEGlab functions, or external Matlab toolboxes 
+In case reading from an EEG file doesn't work, you may be lucky with _ft_read_header_, EEGlab functions, or external Matlab plugins.
 
 ## Getting _elec_ information from a custom file
 
-In case you have your coordinates elsewhere (e.g., txt, csv, xls), you'll have to import this information manually. Something like the code below would work for Cartesian coordinates:
+In case you have your coordinates elsewhere (e.g., txt, csv, xls), you'll have to import this information manually. While we can't advise on every potential use case, something like the code may offer inspiration (for Cartesian coordinates):
 
 * read the raw file into Matlab using _readtable_ or similar. End up with a table like this:
 
