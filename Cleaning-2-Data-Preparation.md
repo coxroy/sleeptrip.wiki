@@ -7,7 +7,7 @@ Before cleaning can commence, several pieces of information need to be assembled
 
 # _data_
 
-_data_ is a FieldTrip structure containing continuous data, typically read in using _ft_preprocessing_ from all kinds of formats (see [https://www.fieldtriptoolbox.org/tutorial/continuous/](https://www.fieldtriptoolbox.org/tutorial/continuous/)).
+_data_ is a FieldTrip structure containing continuous data, typically read in using _ft_preprocessing_ from various formats (see [https://www.fieldtriptoolbox.org/tutorial/continuous/](https://www.fieldtriptoolbox.org/tutorial/continuous/)).
 
 _data_ typically looks something like this (here, 11 channels):
 
@@ -28,7 +28,7 @@ _data_ typically looks something like this (here, 11 channels):
 Some remarks:
 * _data_ should have undergone desired preprocessing steps (e.g., channel selection, rereference, filter, and so on) BEFORE artifact detection.
 * _data_ should NOT contain multiple trials/epochs, as data cleaning deos not handle epoched data.
-* sample rate _(data.fsample_) significantly affects time required to clean (as well as memory used). If you have very high sample rates (e.g. 500 Hz or above), consider downsampling to 250/256 Hz, which is more than adequate for most sleep EEG purposes.
+* sample rate _(data.fsample_) significantly affects time required to clean (as well as memory used). If you have very high sample rates (e.g. 500 Hz or above), consider downsampling to 250/256 Hz, which is more than adequate for most sleep EEG purposes. See [https://www.fieldtriptoolbox.org/faq/resampling_lowpassfilter/](https://www.fieldtriptoolbox.org/faq/resampling_lowpassfilter/).
 
 # _elec_
 
@@ -100,7 +100,7 @@ Although containing only two fields, this is sufficient for further processing.
 
 ## Matching _elec_ to _data_
 
-Even when _elec_ perfectly reflects your **RAW** _data_, it may no longer do so after removal of unnecessary channels, rereferencing, reordering, and so on. More generally, the channels in _data_ will often be a subset of the channels contained in _elec_.
+Even when _elec_ perfectly reflects your **RAW** _data_, it may no longer do so after removal of unnecessary channels, rereferencing, reordering, and so on. Often, the channels in your final _data_ will be a subset of the channels contained in _elec_.
 
 In this case, the function _st_match_elec_to_data_ can be used to produce a new _elec_ structure matching the channels in _data_. This only works if ALL channel labels in _data_ can be found in _elec_ (no typos allowed), otherwise _elec_reduced_ will be empty.
 
@@ -135,6 +135,6 @@ Use the function _st_plot_elec_ to check that an _elec_'s channel information yi
 ![layout_257](https://user-images.githubusercontent.com/26691793/194935067-4e9948ba-f109-4cac-a880-3504134567cc.jpg)
 
 
-## _scoring_ [recommended]
+## _scoring_
 
-_scoring_ is a SleepTrip structure of sleep scores, corresponding to _data_, typically read in using _st_read_scoring_
+_scoring_ is a SleepTrip structure of sleep scores, typically read in using _st_read_scoring_. Generally, the start of _scoring_ should correspond to the start of _data_ (though it's possible to provide a _dataoffset_ to the scoring if this is not the case). Although not strictly required, _scoring_ is used for ICA and to provide artifact information broken down by sleep stage.
