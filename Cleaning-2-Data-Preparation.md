@@ -26,8 +26,8 @@ _data_ typically looks something like this (here, 11 channels):
 
 
 Some remarks:
-* _data_ should have undergone desired preprocessing steps (e.g., channel selection, rereference, filter, and so on) BEFORE artifact detection.
-* _data_ should NOT contain multiple trials/epochs, as data cleaning deos not handle epoched data.
+* _data_ should typically have undergone desired preprocessing steps (e.g., channel selection, rereferencing, filtering, and so on) BEFORE artifact detection.
+* _data_ should be continuous (and NOT contain multiple trials/epochs), as data cleaning does not handle epoched data.
 * sample rate _(data.fsample_) significantly affects time required to clean (as well as memory used). If you have very high sample rates (e.g. 500 Hz or above), consider downsampling to 250/256 Hz, which is more than adequate for most sleep EEG purposes (see [https://www.fieldtriptoolbox.org/faq/resampling_lowpassfilter/](https://www.fieldtriptoolbox.org/faq/resampling_lowpassfilter/)).
 
 # _elec_
