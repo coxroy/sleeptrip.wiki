@@ -1,0 +1,97 @@
+The first stage of running artifact detection is to specify a so-called **detector set**: a collection of individual detectors that each detect a different kind of artifact (e.g., low-frequency noise, high-frequency noise, signal jumps, and so on). SleepTrip offers different ways of creating detector sets, ranging from using a default detector set, to building a set of fully customized detectors.
+
+# Default Detector Set
+
+The simplest approach is to make use of the built-in default detector set, by calling _st_get_default_detector_set_. At present, the default detector set contains six detectors:
+
+*  _absamp_: absolute amplitude > 300 microV (sweat potentials, large eye movements/blinks)
+*  _lowfreq_: 2-15 Hz filtered envelope > z-score of 8 (sweat potentials, large eye movements/blinks)
+*  _highfreq_: 60-120 Hz filtered envelope > z-score of 3 (muscle activity)
+*  _jump_: median-filtered absolute gradient > z-score of 25 (signal jumps)
+*  _flatline_: absolute gradient < 0.5 microV (no connection, saturation)
+*  _deviant_: correlation < 0.3 with > 0.5 of neighboring channels (poor/no connection)
+
+Detector parameters have been set to reasonable values based on extensive visual inspection of both low- and high-density EEG. However, no single set of parameters will be optimal (or even adequate) for all data. **It's advisable to always inspect the results of artifact detection in one or two records.**
+
+## Basic Functionality
+
+Assuming you have the (properly prepared) _data_ and _elec_ variables available, specify a cfg:
+
+> cfg=[];
+>
+> cfg.elec=elec;
+>
+> cfg.fsample=data.fsample;
+
+Use the cfg to obtain the default detector set:
+
+> detector_set_default_all=st_get_default_detector_set(cfg);
+
+This should result in something like this:
+
+> detector_set_default_all = 
+>
+>   struct with fields:
+>
+>        number: 6
+>         label: {'absamp'  'lowfreq'  'highfreq'  'jump'  'flatline'  'deviant'}
+>     detectors: {[1×1 struct]  [1×1 struct]  [1×1 struct]  [1×1 struct]  [1×1 struct]  [1×1 struct]}
+>          elec: [1×1 struct]
+
+It's also possible to specify which of the default detectors you wish to include:
+
+> cfg=[];
+>
+> cfg.elec=elec;
+>
+> cfg.fsample=data.fsample;
+>
+> cfg.include={'absamp','flatline','deviant'}; %use the names of desired detectors
+>
+> detector_set_default_custom=st_get_default_detector_set(cfg);
+
+The information provided in _cfg_ influences which detectors are returned and their details:
+
+_cfg.fsample_ affects the frequency range of the _highfreq_ detector (considering Nyquist frequency). If _fsample_ is too low, the _highfreq_ detector is not returned
+
+_cfg.elec_ affects which channels are considered neighbors for the _deviant_ detector. If there are fewer than 3 channels, the _deviant_ detector is not returned (i.e., with only 1 or 2 channels, meaningful comparisons to neigboring channels cannot be performed)
+
+
+## More Details
+
+Each of the individual detectors in a detector set contain specifications for how to process the data. For example, for detector 2 of our default detector set:
+
+> detector_set_default_all.detectors{2}
+>
+> ans = 
+>
+>   struct with fields:
+>
+>     label: 'lowfreq'
+>        ft: [1×1 struct]
+>        st: [1×1 struct]
+>
+> detector_set_default_all.detectors{2}.ft
+>
+> ans = 
+>
+>   struct with fields:
+>
+>     bpfilter: 'yes'
+>       bpfreq: [0.3000 15]
+>      hilbert: 'yes'
+>       boxcar: 0.2000
+>
+> detector_set_default_all.detectors{2}.st
+>
+> ans = 
+>
+>   struct with fields:
+>
+>            method: 'aboveZ'
+>              maxZ: 8
+>       minduration: 0
+>        artpadding: 3
+>     mergeduration: 1
+
+Without going into too much detail, the (optional) _ft_ field specifies how FieldTrip's _ft_preprcessing_ should process the data, and the (required) _st_ field specifies further processing details for SleepTrip.
