@@ -101,20 +101,20 @@ In essence, the (optional) _ft_ field specifies how FieldTrip's _ft_preprcessing
 
 We can simply adjust particular settings of the default detector set.
 
-> %first make a copy of the default set
+First make a copy of the default set:
 > my_detector_set=detector_set_default_all;
->
-> %suppose we want to change the bandpass filter frequencies of the low-frequency filter (detector 2). they're set here:
+
+Suppose we want to change the bandpass filter frequencies of the low-frequency filter (detector 2). they're set here:
 > my_detector_set.detectors{2}.ft.bpfreq %vector of length 2
 >
 > ans =
 >
 >     0.3000   15.0000
 >
-> %simply change to new values and you're done
+Simply change to new values and you're done:
 > my_detector_set.detectors{2}.ft.bpfreq = [1 10];
 
-## Creating a custom detector set
+## Creating a Custom Detector Set (1)
 
 We can also specify individual detectors, and then combine them into a detector set. To simplify, we'll start by taking the 'absamp' detector from the default set:
 
@@ -139,20 +139,23 @@ Note that this is still a detector set: we need to extract the (first) detector 
 >     label: 'absamp'
 >        st: [1×1 struct]
 
-Suppose we want evaluate the effect of different 'maxAmp' settings on our artifact detection: for example 200/300/400 microV. We make copies of our detector and adjust setting(s) as needed (also provide a unique name):
+Suppose we want evaluate the effect of different 'maxAmp' settings on our artifact detection: for example 200/300/400 microV. We make copies of our detector and adjust setting(s) as needed (also provide a unique name).
 
+200 microV:
 > dtct_absamp_200=dtct_absamp;
 >
 > dtct_absamp_200.label='absamp_200';
 >
 > dtct_absamp_200.st.maxAmp=200;
- 
+
+300 microV:
 > dtct_absamp_300=dtct_absamp;
 >
 > dtct_absamp_300.label='absamp_300';
 >
 > dtct_absamp_300.st.maxAmp=300;
  
+400 microV:
 > dtct_absamp_400=dtct_absamp;
 >
 > dtct_absamp_400.label='absamp_400';
@@ -170,3 +173,47 @@ Now we can use _st_combine_detectors_ to turn these into a custom detector set. 
 >       number: 3
 >        label: {'absamp_200'  'absamp_300'  'absamp_400'}
 >     detectors: {[1×1 struct]  [1×1 struct]  [1×1 struct]}
+
+## Creating a Custom Detector Set (2)
+
+It's not required to use default detectors as starting points: detectors can be built from scratch, provided they contain valid _st_ and _ft_ fields (see _Individual Detectors_ above).
+
+As a brief example, let's assume we're specifically interested in 60-80 Hz artifacts:
+
+> my_custom_detector=[]; %intialize (will become a structure)
+>
+> my_custom_detector.label='mydetector'; %provide a name
+
+We'll perform filtering using _ft_preprocessing_. Create a substructure "ft" with valid options for _ft_preprocessing_:
+
+> my_custom_detector.ft.bpfilter='yes'; %specify (default) bandpass filter
+>
+> my_custom_detector.ft.bpfreq=[60 80]; %frequency range
+>
+> my_custom_detector.ft.hilbert='yes'; %extract the amplitude envelope of the filtered signal
+>
+> my_custom_detector.ft.boxcar = 0.2; %smooth the amplitude envelope using specified window size
+
+Now create a substructure "st":
+
+> my_custom_detector.st.method='aboveZ'; %we'll be looking at the z-score of the provided signal (here, amplitude envelope)
+>
+> my_custom_detector.st.maxZ = 2.5; %we consider an artifact when Z > 2.5
+>
+> my_custom_detector.st.minduration=1; %only consider artifact if duration > 1 s
+>
+> my_custom_detector.st.artpadding = 1; %extend detected artifact by 1 s (on both sides)
+>
+> my_custom_detector.st.mergeduration = 0.5; %merge artifacts if inter-artifact gap is < 0.5 s
+
+Finally, remember that we need a detector SET (even when we only have one detector in there):
+
+>my_custom_detector_set=st_combine_detectors({my_custom_detector})
+
+> my_custom_detector_set = 
+>
+>   struct with fields:
+>
+>        number: 1
+>         label: {'mydetector'}
+>     detectors: {[1×1 struct]}
