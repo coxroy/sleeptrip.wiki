@@ -50,17 +50,17 @@ _elec_ typically looks something like this:
 
 It is critical that _elec.label_ and _data.label_ are identical (reflecting the same channels). Also note how the first dimension of _elec_'s _chanpos/chantype/chanunit/elecpos/label_ fields (11) matches that of _elec.label_ (and _data.label_).
 
-Unfortunately, generating a proper _elec_ structure may require some steps and thought. The good news is that this typically needs to be performed only once per study (at least when using fixed coordinates).
+Generating a proper _elec_ structure may require some steps and thought. The good news is that this typically needs to be performed only once per study (at least when using fixed coordinates).
 
 ## Getting _elec_ information from an EEG file
 
 FieldTrip offers some functionality to read in channel coordinates directly from various EEG file formats (see [https://github.com/fieldtrip/fieldtrip/blob/master/fileio/ft_read_sens.m](https://github.com/fieldtrip/fieldtrip/blob/master/fileio/ft_read_sens.m)). However FieldTrip may not accommodate your specific format, or your EEG file may not contain accurate (or any) channel information.
 
-In case reading from an EEG file doesn't work, you may be lucky with _ft_read_header_, EEGlab functions, or external Matlab plugins.
+In case reading from an EEG file using _ft_read_sens_ doesn't work, you can try your luck with _ft_read_header_, EEGlab functions, or external Matlab plugins (though the latter options will probably require some further conversions).
 
 ## Getting _elec_ information from a custom file
 
-In case you have your coordinates elsewhere (e.g., txt, csv, xls), you'll have to import this information manually. While we can't advise on every potential use case, something like the code may offer inspiration (for Cartesian coordinates):
+In case you have your coordinates elsewhere (e.g., txt, csv, xls), you'll have to import this information manually. While we can't advise on every potential use case, something like the code below may offer inspiration (assuming Cartesian coordinates):
 
 * read the raw file into Matlab using _readtable_ or similar. End up with a table like this:
 
