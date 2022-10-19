@@ -26,8 +26,10 @@ _data_ typically looks something like this (here, 11 channels):
 
 
 Some remarks:
+* _data_ should be continuous (and NOT contain multiple trials/epochs), as data cleaning does not handle epoched data. (More specifically, only the first trial in _data.trial_ will be processed.)
+* all channels in _data_ should be of the same modality (e.g., EEG), and (for EEG) using the same reference. Mixing different signal types (EEG/MEG/ECG/respiratio/etc.) is not supported.
+* signal units are assumed to be in microV. If not, this may lead to unexpected behavior from detectors relying on amplitude.
 * _data_ should typically have undergone desired preprocessing steps (e.g., channel selection, rereferencing, filtering, and so on) BEFORE artifact detection.
-* _data_ should be continuous (and NOT contain multiple trials/epochs), as data cleaning does not handle epoched data.
 * sample rate _(data.fsample_) significantly affects time required to clean (as well as memory used). If you have very high sample rates (e.g. 500 Hz or above), consider downsampling to 250/256 Hz, which is more than adequate for most sleep EEG purposes (see [https://www.fieldtriptoolbox.org/faq/resampling_lowpassfilter/](https://www.fieldtriptoolbox.org/faq/resampling_lowpassfilter/)).
 
 # _elec_
