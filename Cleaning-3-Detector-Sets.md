@@ -1,4 +1,4 @@
-The first stage of running artifact detection is to specify a so-called **detector set**: a collection of individual detectors that each detect a different kind of artifact (e.g., low-frequency noise, high-frequency noise, signal jumps, and so on). SleepTrip offers different ways of creating detector sets, ranging from using a default detector set, to building a set of fully customized detectors.
+The first stage when performing artifact detection is to specify a so-called **detector set**: a collection of individual detectors that each detect a different kind of artifact (e.g., low-frequency noise, high-frequency noise, signal jumps, and so on). SleepTrip offers different ways of creating detector sets, ranging from using a default detector set, to building a set of fully customized detectors.
 
 # Default Detector Set
 
@@ -11,7 +11,7 @@ The simplest approach is to make use of the built-in default detector set, by ca
 *  _flatline_: absolute gradient < 0.5 microV (no connection, saturation)
 *  _deviant_: correlation < 0.3 with > 0.5 of neighboring channels (poor/no connection)
 
-Detector parameters have been set to reasonable values based on extensive visual inspection of both low- and high-density EEG. However, no single set of parameters will be optimal (or even adequate) for all data. **It's advisable to always inspect the results of artifact detection in one or two records.**
+Detector parameters have been set to reasonable values based on extensive visual inspection of both low- and high-density EEG. However, it's highly unlikely any single set of parameters will be optimal (or even adequate) for all data. **It's advisable to always inspect the results of artifact detection in one or two records.**
 
 ## Basic Functionality
 
@@ -50,7 +50,7 @@ It's also possible to specify which of the default detectors you wish to include
 >
 > detector_set_default_custom=st_get_default_detector_set(cfg);
 
-The information provided in _cfg_ influences which detectors are returned and their details:
+The information provided in _cfg_ influences which detectors are returned and some of their details:
 
 _cfg.fsample_ affects the frequency range of the _highfreq_ detector (considering Nyquist frequency). If _fsample_ is too low, the _highfreq_ detector is not returned
 
@@ -60,7 +60,7 @@ _cfg.elec_ affects which channels are considered neighbors for the _deviant_ det
 
 ## Individual Detectors
 
-Before showing how to build a custom detector set, it's helpful to consider how individual detectors in a detector set are organized. Each detector contains specifications how to process the data. For example, for detector 2 of our default detector set:
+Before showing how to build a custom detector set, it's helpful to consider how individual detectors are organized. Each detector contains specifications how to process the data. For example, for detector 2 of our default detector set:
 
 > detector_set_default_all.detectors{2}
 >
