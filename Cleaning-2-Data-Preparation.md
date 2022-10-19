@@ -138,3 +138,20 @@ Use the function _st_plot_elec_ to check that an _elec_'s channel information yi
 # _scoring_
 
 _scoring_ is a SleepTrip structure of sleep scores, typically read in using _st_read_scoring_. Generally, the start of _scoring_ should correspond to the start of _data_ (though it's possible to provide a _dataoffset_ to the scoring if this is not the case). Although not strictly required, _scoring_ is used for ICA and to provide artifact information broken down by sleep stage.
+
+> scoring = 
+>
+>   struct with fields:
+>
+>             ori: [1×1 struct]
+>          epochs: {1×360 cell}
+>        excluded: [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 … ]
+>           label: {6×1 cell}
+>             cfg: [1×1 struct]
+>     epochlength: 30
+>      dataoffset: 0
+>        standard: 'aasm'
+>       lightsoff: 15
+>        lightson: 27585
+>       sleepopon: 8.4510
+>      sleepopoff: 2.7593e+04
