@@ -106,8 +106,15 @@ Even when _elec_ perfectly reflects your **RAW** _data_, it may no longer do so 
 
 In this case, the function _st_match_elec_to_data_ can be used to produce a new _elec_ structure matching the channels in _data_. This only works if ALL channel labels in _data_ can be found in _elec_ (no typos allowed), otherwise _elec_reduced_ will be empty.
 
-Call the function:
-> elec_reduced=st_match_elec_to_data(elec_original,data)
+Build a cfg:
+> cfg=[];
+>
+> cfg.data=data;
+>
+> cfg.elec=elec_original; %provide the original (typically larger) elec struct
+
+Call _st_match_elec_to_data_ to create a new elec struct matching the data:
+> elec_reduced=st_match_elec_to_data(cfg);
 
 Compare the labels from data and elec_reduced side by side:
 > [data.label elec_reduced.label]
@@ -134,10 +141,17 @@ Compare the labels from data and elec_reduced side by side:
 
 Use the function _st_plot_elec_ to check that an _elec_'s channel information yields correctly drawn topographical plots within SleepTrip/FieldTrip. Columns in _elec.chanpos_ may need to be swapped, multiplied by -1, and so on, to account for different coordinate conventions.
 
-> st_plot_elec(elec)
+%build a cfg
+> cfg=[];
+>
+> cfg.elec=elec;
+
+Call _st_plot_elec_:
+> st_plot_elec(cfg)
 
 ![layout_257](https://user-images.githubusercontent.com/26691793/194935067-4e9948ba-f109-4cac-a880-3504134567cc.jpg)
 
+Comparing this plot to information from the manufacturer or physical cap, we can check whether channels are plotted correctly (they are).
 
 # _scoring_
 
