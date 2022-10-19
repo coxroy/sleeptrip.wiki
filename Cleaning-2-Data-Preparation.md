@@ -26,17 +26,17 @@ _data_ typically looks something like this (here, 11 channels):
 
 
 Some remarks:
-* _data_ should be continuous (and NOT contain multiple trials/epochs), as data cleaning does not handle epoched data. (More specifically, only the first trial in _data.trial_ will be processed.)
-* all channels in _data_ should be of the same modality (e.g., EEG), and (for EEG) using the same reference. Mixing different signal types (EEG/MEG/ECG/respiratio/etc.) is not supported.
+* _data_ should be continuous (and not contain multiple trials/epochs), as data cleaning does not handle epoched data.
+* all channels in _data_ should be of the same modality (e.g., EEG), and (for EEG) have the same reference. Mixing different signal types (EEG/MEG/ECG/respiration/etc.) is not supported.
 * signal units are assumed to be in microV. If not, this may lead to unexpected behavior from detectors relying on amplitude.
-* _data_ should typically have undergone desired preprocessing steps (e.g., channel selection, rereferencing, filtering, and so on) BEFORE artifact detection.
+* _data_ should typically have undergone desired preprocessing steps (e.g., channel selection, rereferencing, filtering, and so on) before artifact detection.
 * sample rate _(data.fsample_) significantly affects time required to clean (as well as memory used). If you have very high sample rates (e.g. 500 Hz or above), consider downsampling to 250/256 Hz, which is more than adequate for most sleep EEG purposes (see [https://www.fieldtriptoolbox.org/faq/resampling_lowpassfilter/](https://www.fieldtriptoolbox.org/faq/resampling_lowpassfilter/)).
 
 # _elec_
 
 _elec_ is a FieldTrip structure of channel coordinates, matching the channels in _data_. This channel information is required by various functions.
 
-_elec_ typically looks something like this:
+_elec_ typically looks something like this (though fields present can vary widely for different data formats):
 
 > elec = 
 >
@@ -52,7 +52,7 @@ _elec_ typically looks something like this:
 
 It is critical that _elec.label_ and _data.label_ are identical (reflecting the same channels). Also note how the first dimension of _elec_'s _chanpos/chantype/chanunit/elecpos/label_ fields (11) matches that of _elec.label_ (and _data.label_).
 
-Generating a proper _elec_ structure may require some steps and thought. The good news is that this typically needs to be performed only once per study (at least when using fixed coordinates).
+Generating a proper _elec_ structure may require some steps and thought. The good news is that this typically needs to be performed only once per study (at least when using fixed channel coordinates).
 
 ## Getting _elec_ information from an EEG file
 
@@ -62,7 +62,7 @@ In case reading from an EEG file using _ft_read_sens_ doesn't work, you can try 
 
 ## Getting _elec_ information from a custom file
 
-In case you have your coordinates elsewhere (e.g., txt, csv, xls), you'll have to import this information manually. While we can't advise on every potential use case, something like the code below may offer inspiration (assuming Cartesian coordinates):
+In case you have your coordinates elsewhere (e.g., txt, csv, xls), you'll have to import this information manually. Something like the code below may offer inspiration (assuming Cartesian coordinates):
 
 * read the raw file into Matlab using _readtable_ or similar. End up with a table like this:
 
@@ -87,7 +87,7 @@ In case you have your coordinates elsewhere (e.g., txt, csv, xls), you'll have t
 >     {'E256' }        -6.861    -0.142    -9.149
 >     {'E1001'}    5.9291e-16         0     9.683
 
-* convert the table to a bare-bones _elec_ variable (ensuring fields and dimensions are organized similarly to _elec_ example above):
+* convert the table to a rudimentary _elec_ variable (ensuring fields and dimensions are organized similarly to _elec_ example above):
 
 > elec=struct('chanpos',elecTable{:,{'X','Y','Z'}},'label',{elecTable{:,'label'}})
 >
@@ -106,8 +106,10 @@ Even when _elec_ perfectly reflects your **RAW** _data_, it may no longer do so 
 
 In this case, the function _st_match_elec_to_data_ can be used to produce a new _elec_ structure matching the channels in _data_. This only works if ALL channel labels in _data_ can be found in _elec_ (no typos allowed), otherwise _elec_reduced_ will be empty.
 
+Call the function:
 > elec_reduced=st_match_elec_to_data(elec_original,data)
->
+
+Compare the labels from data and elec_reduced side by side:
 > [data.label elec_reduced.label]
 >
 >   15×2 cell array
@@ -130,7 +132,7 @@ In this case, the function _st_match_elec_to_data_ can be used to produce a new 
 
 ## Verifying channel coordinates
 
-Use the function _st_plot_elec_ to check that an _elec_'s channel information yields correctly drawn topographical plots within SleepTrip/FieldTrip. Coordinate systems vary, and columns in _elec.chanpos_ may need to be swapped, multiplied by -1, and so on.
+Use the function _st_plot_elec_ to check that an _elec_'s channel information yields correctly drawn topographical plots within SleepTrip/FieldTrip. Columns in _elec.chanpos_ may need to be swapped, multiplied by -1, and so on, to account for different coordinate conventions.
 
 > st_plot_elec(elec)
 
