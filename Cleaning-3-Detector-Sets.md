@@ -56,10 +56,11 @@ _cfg.fsample_ affects the frequency range of the _highfreq_ detector (considerin
 
 _cfg.elec_ affects which channels are considered neighbors for the _deviant_ detector. If there are fewer than 3 channels, the _deviant_ detector is not returned (i.e., with only 1 or 2 channels, meaningful comparisons to neigboring channels cannot be performed)
 
+# Custom Detector Sets
 
-## More Details
+## Individual Detectors
 
-Each of the individual detectors in a detector set contain specifications for how to process the data. For example, for detector 2 of our default detector set:
+Before showing how to build a custom detector set, it's helpful to consider how individual detectors in a detector set are organized. Each detector contains specifications how to process the data. For example, for detector 2 of our default detector set:
 
 > detector_set_default_all.detectors{2}
 >
@@ -94,4 +95,78 @@ Each of the individual detectors in a detector set contain specifications for ho
 >        artpadding: 3
 >     mergeduration: 1
 
-Without going into too much detail, the (optional) _ft_ field specifies how FieldTrip's _ft_preprcessing_ should process the data, and the (required) _st_ field specifies further processing details for SleepTrip.
+In essence, the (optional) _ft_ field specifies how FieldTrip's _ft_preprcessing_ should process the data, and the (required) _st_ field specifies further processing details for SleepTrip.
+
+## Adjusting a Detector of an Existing Detector Set
+
+We can simply adjust particular settings of the default detector set.
+
+> %first make a copy of the default set
+> my_detector_set=detector_set_default_all;
+>
+> %suppose we want to change the bandpass filter frequencies of the low-frequency filter (detector 2). they're set here:
+> my_detector_set.detectors{2}.ft.bpfreq %vector of length 2
+>
+> ans =
+>
+>     0.3000   15.0000
+>
+> %simply change to new values and you're done
+> my_detector_set.detectors{2}.ft.bpfreq = [1 10];
+
+## Creating a custom detector set
+
+We can also specify individual detectors, and then combine them into a detector set. To simplify, we'll start by taking the 'absamp' detector from the default set:
+
+> cfg=[];
+>
+> cfg.elec=elec;
+>
+> cfg.fsample=data.fsample;
+>
+> cfg.include={'absamp'}; %even with one detector, name should be inside a cell
+>
+> detector_set_absamp=st_get_default_detector_set(cfg); 
+
+Note that this is still a detector set: we need to extract the (first) detector from the field 'detectors':
+
+>dtct_absamp=detector_set_absamp.detectors{1}
+>
+> dtct_absamp = 
+>
+>   struct with fields:
+>
+>     label: 'absamp'
+>        st: [1×1 struct]
+
+Suppose we want evaluate the effect of different 'maxAmp' settings on our artifact detection: for example 200/300/400 microV. We make copies of our detector and adjust setting(s) as needed (also provide a unique name):
+
+> dtct_absamp_200=dtct_absamp;
+>
+> dtct_absamp_200.label='absamp_200';
+>
+> dtct_absamp_200.st.maxAmp=200;
+ 
+> dtct_absamp_300=dtct_absamp;
+>
+> dtct_absamp_300.label='absamp_300';
+>
+> dtct_absamp_300.st.maxAmp=300;
+ 
+> dtct_absamp_400=dtct_absamp;
+>
+> dtct_absamp_400.label='absamp_400';
+>
+> dtct_absamp_400.st.maxAmp=400;
+
+Now we can use _st_combine_detectors_ to turn these into a custom detector set. The detector cfgs should be provided inside a cell:
+
+> detector_set_different_amplitudes=st_combine_detectors({dtct_absamp_200,dtct_absamp_300,dtct_absamp_400})
+>
+> detector_set_different_amplitudes = 
+>
+> struct with fields:
+>
+>       number: 3
+>        label: {'absamp_200'  'absamp_300'  'absamp_400'}
+>     detectors: {[1×1 struct]  [1×1 struct]  [1×1 struct]}
