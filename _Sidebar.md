@@ -4,8 +4,8 @@
 
 ## Cleaning
 * [[Cleaning Overview]]
-* [[Cleaning - Data Preparation]]
-* [[Cleaning - Detector Sets]]
+* [[Cleaning Data Preparation]]
+* [[Cleaning Detector Sets]]
 
 
 
