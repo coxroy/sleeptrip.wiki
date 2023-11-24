@@ -1,8 +1,8 @@
 # Table of Contents
 * [[Installation]]
 
-Cleaning
+## Cleaning
 
-# [[Cleaning 1 Overview]]
+* [[Cleaning 1 Overview]]
 
 
