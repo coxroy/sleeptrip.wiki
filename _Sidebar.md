@@ -1,4 +1,4 @@
 # Table of Contents
 * [Installation][sleeptrip_install]
 
-[sleeptrip_install]: https://github.com/myproject/wiki/Home
+[sleeptrip_install]: wiki/sleeptrip_install.md
