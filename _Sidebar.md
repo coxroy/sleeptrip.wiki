@@ -3,7 +3,7 @@
 * [[Installation]]
 
 ## Cleaning
-* [[Cleaning: Overview]]
+* [[Cleaning Overview]]
 * [[Cleaning - Data Preparation]]
 * [[Cleaning - Detector Sets]]
 
