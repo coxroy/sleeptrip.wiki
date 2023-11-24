@@ -1,6 +1,6 @@
 # Table of Contents
 * [[Installation]]
-
+* Cleaning
 
 
 * [Installation](https://github.com/coxroy/sleeptrip/blob/master/wiki/sleeptrip_install.md)
