@@ -1,4 +1,4 @@
-# Data
+# SleepTrip data format
 
 SleepTrip/FieldTrip holds EEG and/or other physiological signals in a Matlab structure (often called _data_) with specific properties. _data_ can be continuous or trial-based, but is kept continuous for most sleep analyses.
 
@@ -20,9 +20,9 @@ Notes:
 * _data_ typically does not contain electrode/channel information (including coordinates). 
 * _data_ does not accommodate different sample rates for different channels (as sometimes seen in e.g. EDF files)
 
-## Loading data
+# Reading data from file
 
-### ft_preprocessing/st_preprocessing
+## Various file formats: ft_preprocessing/st_preprocessing
 The standard way of reading in raw, continuous data from file is using _ft_preprocessing_, as it accommodates many different file formats, including formats often used for sleep EEG (Brainvision, EDF). There is also the SleepTrip variant _st_preprocessing_, which is identical for present puposes.
 
 In its most basic form, loading data via _ft_preprocessing_ looks something like this:
@@ -63,7 +63,7 @@ For all valid cfg parameters, see [ft_preprocessing.m](https://github.com/coxroy
 * _ft_preprocessing_ tutorial: [https://www.fieldtriptoolbox.org/tutorial/continuous/](https://www.fieldtriptoolbox.org/tutorial/continuous/)
 * supported data formats: [https://www.fieldtriptoolbox.org/faq/dataformat/](https://www.fieldtriptoolbox.org/faq/dataformat/)
 
-### EDF: st_readedf/st_readedf_folder
+## EDF format: st_readedf/st_readedf_folder
 While _ft_preprocessing_ supports reading EDF files, in some cases this can be very slow. SleepTrip provides an alternative way for reading EDF files based on Matlab's much faster _edfread_ and _edfinfo_ functions (requires Matlab R2020b or later).
 
 In case of a single EDF file (containing one or more channels):

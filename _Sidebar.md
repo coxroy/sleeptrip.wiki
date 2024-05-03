@@ -5,7 +5,7 @@ Getting started
 * [Installation](https://github.com/coxroy/sleeptrip/wiki/Installation)
 
 Data
-* [Data loading](https://github.com/coxroy/sleeptrip/wiki/Data-Loading)    
+* [reading/writing](https://github.com/coxroy/sleeptrip/wiki/Data-reading-and-writing)    
 
 
 
