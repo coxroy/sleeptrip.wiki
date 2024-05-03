@@ -1,9 +1,9 @@
 # Versions
 At present, there are two main versions (or forks) of SleepTrip in existence:
-- a primary version developed and maintained by Frederik D Weber: [https://github.com/Frederik-D-Weber/sleeptrip](https://github.com/Frederik-D-Weber/sleeptrip)
 - a version maintained by Roy Cox with added functionality, primarily automated artifact detection: [https://github.com/coxroy/sleeptrip](https://github.com/coxroy/sleeptrip)
+- the original version developed and maintained by Frederik D Weber: [https://github.com/Frederik-D-Weber/sleeptrip](https://github.com/Frederik-D-Weber/sleeptrip)
 
-While we strive to keep the two versions synchronized, there will likely be instances where the versions diverge.
+Although we hope to synchronize these versions in the future, they presently differ in certain respects.
 
 # Download
 Follow the links above to the version of your choice, and go to the green `<> Code` button for cloning/downloading options:
@@ -13,7 +13,7 @@ Follow the links above to the version of your choice, and go to the green `<> Co
 # Install
 In order for Matlab to have access to SleepTrip's functions, the SleepTrip folder needs to be added to the Matlab search path. For basic ionformation about the Matlab path, see [https://www.mathworks.com/help/matlab/matlab_env/what-is-the-matlab-search-path.html](https://www.mathworks.com/help/matlab/matlab_env/what-is-the-matlab-search-path.html).
 
-Do NOT add SleepTrip and all its subfolders to the Matlab path, as this may cause conflicts with Matlab's builtin code and/or other toolboxes (particularly FieldTrip and EEGLAB). See this FieldTrip page for more information: [https://www.fieldtriptoolbox.org/faq/should_i_add_fieldtrip_with_all_subdirectories_to_my_matlab_path/](https://www.fieldtriptoolbox.org/faq/should_i_add_fieldtrip_with_all_subdirectories_to_my_matlab_path/).
+Do **NOT** add SleepTrip and all its subfolders to the Matlab path, as this may cause conflicts with Matlab's builtin code and/or other toolboxes (particularly FieldTrip and EEGLAB). See this FieldTrip page for more information: [https://www.fieldtriptoolbox.org/faq/should_i_add_fieldtrip_with_all_subdirectories_to_my_matlab_path/](https://www.fieldtriptoolbox.org/faq/should_i_add_fieldtrip_with_all_subdirectories_to_my_matlab_path/).
 
 Instead, add only the top-level folder to the Matlab path, followed by a call to the function `st_defaults`:
 ```
