@@ -1,4 +1,4 @@
-# SleepTrip data format
+# The SleepTrip *data* structure
 
 SleepTrip/FieldTrip holds EEG and/or other physiological signals in a Matlab structure (often called _data_) with specific properties. _data_ can be continuous or trial-based, but is kept continuous for most sleep analyses.
 
