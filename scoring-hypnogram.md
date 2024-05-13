@@ -12,4 +12,4 @@ cfg.title='classic';
 st_hypnoplot(cfg,scoring);
 ```
 
- ![hypno_classic](https://github.com/coxroy/sleeptrip/wiki/data-reading-and-writing/hypno_classic.jpg)
+ ![hypno_classic](https://github.com/coxroy/sleeptrip/wiki/hypno_classic.jpg)
