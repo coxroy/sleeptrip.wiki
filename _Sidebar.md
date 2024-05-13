@@ -9,7 +9,9 @@ Data
 
 Scoring
 * [reading/writing](https://github.com/coxroy/sleeptrip/wiki/scoring-reading-and-writing)
+* [hypnogram](https://github.com/coxroy/sleeptrip/wiki/scoring-hypnogram)
+* [sleep architecture](https://github.com/coxroy/sleeptrip/wiki/scoring-sleep-architecture)
 
 
-
+Scorebrowser
 

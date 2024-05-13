@@ -27,6 +27,7 @@ scoring =
        arousals: [57×5 table]
       sleepopon: 0
      sleepopoff: 27017
+     startdatetime: 2017-10-30 23:28:58.000
 ```
 
 basic fields
@@ -38,6 +39,7 @@ basic fields
 * scoring.dataoffset: time, in seconds, that a scoring leads or lags a corresponding _data_ variable (usually 0).
 
 optional fields
+* scoring.startdatetime: timestamp of scoring start, as datetime format
 * scoring.sleepopon / scoring.sleepopoff: onset / offset of sleep opportunity relative to start of the scoring, in seconds. here, "sleep opportunity" refers to what is traditionally called the "lights out period".
 * scoring.arousals: a table containing event information of individual arousals (typically created when reading from a known file format)
 

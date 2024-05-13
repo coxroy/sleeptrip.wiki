@@ -11,7 +11,7 @@ Follow the links above to the version of your choice, and go to the green `<> Co
 - `Download ZIP`: download the current SleepTrip version the classical way. Don't forget to unzip.
 
 # Install
-In order for Matlab to have access to SleepTrip's functions, the SleepTrip folder needs to be added to the Matlab search path. For basic ionformation about the Matlab path, see [https://www.mathworks.com/help/matlab/matlab_env/what-is-the-matlab-search-path.html](https://www.mathworks.com/help/matlab/matlab_env/what-is-the-matlab-search-path.html).
+In order for Matlab to have access to SleepTrip's functions, the SleepTrip folder needs to be added to the Matlab search path. For basic information about the Matlab path, see [https://www.mathworks.com/help/matlab/matlab_env/what-is-the-matlab-search-path.html](https://www.mathworks.com/help/matlab/matlab_env/what-is-the-matlab-search-path.html).
 
 Do **NOT** add SleepTrip and all its subfolders to the Matlab path, as this may cause conflicts with Matlab's builtin code and/or other toolboxes (particularly FieldTrip and EEGLAB). See this FieldTrip page for more information: [https://www.fieldtriptoolbox.org/faq/should_i_add_fieldtrip_with_all_subdirectories_to_my_matlab_path/](https://www.fieldtriptoolbox.org/faq/should_i_add_fieldtrip_with_all_subdirectories_to_my_matlab_path/).
 
