@@ -1,4 +1,6 @@
-Hypnograms can be created using the function _st_hypnoplot_. This function uses the _scoring_ structure as an input, and supports many visualization options. Below follows a tour of some of these options: consult _st_hypnoplot_ for all currently available options.
+Hypnograms can be created using the function _st_hypnoplot_. This function uses the _scoring_ structure as an input, and supports many visualization options, including adding events (see final example).
+
+Below follows a tour of some of these options: consult _st_hypnoplot_ for all currently available options.
 
 # Classic hypnograms
 
@@ -68,6 +70,7 @@ st_hypnoplot(cfg,scoring);
 [[/scoring/hypno_classic_4.jpg]]
 
 ## Adjust sleep onset definition
+When plotting a sleep onset marker, this information is taken from a call to the function _st_sleeponset_, using default values. The sleep onset definition can be changed to e.g. the first occurrence of N3. See _st_sleeponset_ for possible options.
 ```
 cfg=[];
 
@@ -120,8 +123,8 @@ st_hypnoplot(cfg,scoring);
 ```
 [[/scoring/hypno_colorblocks.jpg]]
 
-## Adjust colors
-Several color schemes are available.
+## Adjust colors and connect blocks
+Different color schemes are available.
 ```
 cfg=[];
 cfg.plottype='colorblocks';
@@ -140,7 +143,7 @@ st_hypnoplot(cfg,scoring);
 [[/scoring/hypno_colorblocks_2.jpg]]
 
 ## Add custom events
-With a bit of work, custom events can also be displayed. Here, we display arousals (which happen to be contained in the scoring).
+With a bit of work, custom events can also be displayed. Here, arousal information (which here happens to be contained in _scoring.arousals_) is added on top of the hypnogram.
 
 Note that here we only have a **single event class** (arousals): it's also possible to plot **multiple event classes** (e.g., arousals and stimulus markers) by creating multiple rows in the relevant event fields.
 ```
