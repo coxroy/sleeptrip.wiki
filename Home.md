@@ -1,1 +1,1 @@
-Welcome to the sleeptrip wiki!
+Welcome to the SleepTrip wiki.
