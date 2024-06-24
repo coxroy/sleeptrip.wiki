@@ -87,7 +87,7 @@ At present, these functions do not import annotations/markers.
 The function _st_write_continuous_data_ allows writing a _data_ variable to the Brainvision and EDF formats. (This function is essentially a wrapper around the FieldTrip function _ft_write_data_ with some useful defaults, see next section.)
 ```
 cfg=[];
-cfg.filepath='path_to_new_file';
+cfg.filename='path_to_new_file';
 
 st_write_continuous_data(cfg, data);
 ```
@@ -100,9 +100,9 @@ cfg.format='edf'; %EDF format
 
 By default, several other options are selected, which can be turned off:
 ```
-cfg.compress='zip'; by default, data are zipped after writing of the file in order to save space. However, the zipping procedure can be slow. Set to "no" to prevent zipping.
-cfg.posmarker='yes'; by default, a brief "positivity marker" (rising and falling line) is included at the start of the recording to help determine signal polarity later on. Set to "no" to only write the raw data.
-cfg.resamplerereadsafe='no'; Set to "yes" in order to resample from power-of-two sample rate to nearest "round" sample rate before saving (e.g., 512-> 500, 256 -> 250). Helps prevent timing issues when re-importing data (see "Some file read/write issues")
+cfg.compress='zip'; %by default, data are zipped after writing of the file in order to save space. However, the zipping procedure can be slow. Set to "no" to prevent zipping.
+cfg.posmarker='yes'; %by default, a brief "positivity marker" (rising and falling line) is included at the start of the recording to help determine signal polarity later on. Set to "no" to only write the raw data.
+cfg.resamplerereadsafe='no'; %Set to "yes" in order to resample from power-of-two sample rate to nearest "round" sample rate before saving (e.g., 512-> 500, 256 -> 250). Helps prevent timing issues when re-importing data (see "Some file read/write issues")
 ```
 
 **Note that at present, this function does not accommodate writing events to the output file.**
