@@ -1,58 +1,44 @@
-# Introduction
+# Background
+SleepTrip offers a set of functions for automated data cleaning (artifact detection and repair) along with visualization options. Key functionality includes:
 
-SleepTrip offers a set of functions for fully automated artifact detection and repair, along with visualization options. Cleaning functionality was developed with several principles in mind:
-* artifacts should be detected _channel-wise_, as different subsets of channels may be bad at different times (due to e.g. sleeper changing position, electrode gel drying out). This differs from most algorithms that detect artifacts "globally" across all channels.
-* adequate detection of various kinds of artifacts encountered across different sleep/wake stages (while limiting false positives)
-* ease-of-use and customization: setting up a cleaning pipeline should be relatively straightforward using default settings, while also allowing extensive customization of detection and repair settings
-* cleaning routines should accommodate both low- and high-density EEG setups, with acceptable processing times and memory demands even for 256-channel EEG
+* channel-wise detection of various artifact types encountered in sleep EEG
+* channel- and time-resolved marking of data segments for repair through interpolation
+* rejection (remove/ignore) of bad data segments
+* visualization options to review and monitor artifact detection performance
 
-**Important**: although the current approach works satisfactorily in many cases, it is not guaranteed that it performs "better" (however defined) than other algorithms or manual/visual cleaning, or that it performs well under all circumstances. Rather, given limitations of other algorithms and the time-consuming nature of manual cleaning, the current approach offers a fast (and reproducible) alternative that can accelerate sleep EEG analysis.
+In addition, SleepTrip includes Independent Component Analysis (ICA) optimized for sleep EEG.
 
-# Cleaning Overview
-To clean your data the following are needed:
-* EEG data (continuous, not epoched)
-* channel/electrode coordinates
-* sleep scoring information
+# Overview
+Below follows a brief overview of SleepTrip's main cleaning components. Consult other wiki pages for more detail.
 
-Conceptually, the following steps are performed:
+## Artifact detection and repair
+In brief, the conceptual steps for artifact detection and repair are as follows:
 
-### 1. Independent Component Analysis (ICA) [experimental] 
-* ICA identifies and removes components reflecting non-neural activity (eye movements, ECG, line noise)
- 
-### 2. Artifact Detection
-* detect continuous artifacts of various kinds on a channel-by-channel basis
+1. create a custom **detector set** containing multiple detectors, each sensitive to a different artifact type (e.g., high amplitudes, low-frequency noise, flatlines). Each individual detector contains low-level instructions regarding data to consider (sleep stages and channels), how data should be processed (e.g., filtering, Hilbert transform, smoothing, z-scoring), and detection criteria (e.g., amplitude and duration thresholds, merging rules). Alternatively, use or modify the included **default detector set** (_st_get_default_detector_set_).
+2. apply the detector set to your data (_st_run_detector_set_). Each individual detector returns an event table with event start and end times by channel.
+3. convert event tables into binary channel-by-segment **artifact grids** (_st_process_detector_results_), where each segment is typically 5 s. Process the grids in various ways to generate summary statistics and two primary output grids:
+* various **summary statistics** are calculated from the grids, including percentage of data marked artifactual for individual artifact grids, and overall percentages marked for repair and rejection
+* a **rejection grid** flags segments where the proportion of artifactual channels is deemed too high and that should be entirely removed/ignored
+* a **repair grid** flags artifactual channel-segment elements for downstream repair (via interpolation or other methods)
+4. use the _repair grid_ to repair data via interpolation or other methods (_st_repair_artifacts_)
+5. use the _rejection grid_ to select nonrejected data segments for further analysis (_st_select_data_)
 
-At present, the following default detectors are available:
-1. highamp: excessive amplitude
-2. lowfreq: low-frequency (0.3-15 Hz) noise
-3. highfreq: high-frequency (60-120 Hz) noise
-4. jump: signal jumps
-5. flatline: flatline (including amplifier saturation)
-6. lowamp: implausibly low amplitude
-7. deviant: channel very dissimilar from neigbors
-8. similar: channel very similar to neigbors
+For each of the aforementioned steps, numerous parameters may be set to tailor cleaning behavior to data properties and analysis goals.
 
-* convert continuous artifacts to a discrete channel-by-segment grid (default segment length: 5 s), where each channel-segment element indicates the presence/absence of artifact 
+## Artifact visualization
+SleepTrip offers both low-level and high-level artifact visualization options to help ensure adequate cleaning.
 
-* apply various rules to discrete artifact grid to specify:
-1. rejection grid (segments to reject entirely). Most downstream SleepTrip functions can be instructed to ignore these rejected segments.
-2. repair grid (channel-segment elements that need repairing)
+1. **low-level visualization**: event tables generated by raw artifact detection and subsequent grid-based artifact processing can be overlaid on top of EEG traces in the **scorebrowser** to scroll through the recording for visual review.
+2. **high-level visualization**: a quality plot contains the most important aspects of artifact detection, including  grid-based summary statistics, various overlaid grids, a topography, and a hypnogram.
 
-### 3. Artifact Repair
-* use repair grid to repair marked channels _by segment_ using weighted interpolation. That is, for each 5-s segment all bad channels are repaired at once from all remaining intact channels.
+## ICA
+ICA is another useful technique for reducing recurring or repetitive artifacts such as eye- and heart-related activity. Although ICA is available on many other platforms, the SleepTrip variant includes various additional options to make it more practical for sleep EEG:
 
-# Visualization Overview
-### Low-level artifact inspection
-output from artifact processing can be overlaid on (pre- or post-cleaning) EEG in different ways:
-* visualize specific or all continuous artifacts to inspect what was and was not detected
-![ep468_continuous_artifacts_preclean](https://user-images.githubusercontent.com/26691793/194853463-f23323e2-9e52-4366-8df4-61aa3253e50e.PNG)
+1. restrict ICA training to particular sleep stages to speed up processing. Specifically, train on the sleep stages most likely to contain artifact (suggested: W, N1, R). Later, selected artifactual components may be subtracted from the entire recording, often with qualitative improvements even for stages not part of the training data (i.e., N2, N3).
+2. prevent ICA from allocating valuable components to extremely noisy data segments or channels. To this end, the data supplied to the ICA algorithm undergoes some pre-cleaning by using default detectors to a) identify and interpolate anomalous channels and b) identify and remove noisy segments from the data.
+3. classify returned component using the IClabel functionality (Pion-Tonachini et al., 2019) along with classification probabilities
 
-* visually compare results of different detector settings (e.g., 40-80 Hz vs. 60-80 Hz high-frequency detector)
-* visualize discrete rejection or repair grids
-![ep468_discrete_repairReject_preclean](https://user-images.githubusercontent.com/26691793/194853574-b45edf90-41e4-42b6-89ff-739ea6c54ad8.PNG)
+**Note that selection of components for removal is still manual.**
 
-### High-level data quality
-* information from the rejection and repair grids can be used to provide a high-level overview of data quality, allowing the user to monitor overall performance and/or exclude data from analysis
-
-![data_qual_HD](https://user-images.githubusercontent.com/26691793/194856348-71036165-b62e-413e-a870-55df8a3697f3.png)
+ICA should typically be performed prior to regular artifact detection and data repair.
 

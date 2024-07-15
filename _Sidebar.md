@@ -13,6 +13,8 @@ Scoring
 * [sleep architecture](https://github.com/coxroy/sleeptrip/wiki/scoring-sleep-architecture)
 * [other scoring utilities](https://github.com/coxroy/sleeptrip/wiki/scoring-other)
 
+Cleaning
+* [overview](https://github.com/coxroy/sleeptrip/wiki/cleaning-overview)
 
 Scorebrowser
 
