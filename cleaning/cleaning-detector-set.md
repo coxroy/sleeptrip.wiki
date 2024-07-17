@@ -1,0 +1,231 @@
+# Introduction
+
+The first stage of artifact detection is specifying a so-called **detector set**: a collection of individual detectors each sensitive to different kinds of artifact (e.g., low-frequency noise, high-frequency noise, signal jumps, and so on). SleepTrip offers different ways of creating detector sets, ranging from using a default detector set, to building a set of fully customized detectors.
+
+# Default Detector Set
+
+The simplest approach is to make use of the built-in default detector set, by calling _st_get_default_detector_set_. At present, the default detector set contains nine detectors.
+
+Detector parameters have been set to reasonable values based on extensive visual inspection of both low- and high-density EEG. However, no single set of parameters will be able to accommodate all datasets. **It's advisable to always inspect the results of artifact detection in your own data.**
+
+## Retrieve Default Detector Set
+
+Having a _data_ and _elec_ variable available, specify a cfg:
+
+```
+%build a cfg
+cfg=[];
+cfg.elec=elec;                  %elec required to set up certain detectors
+cfg.fsample=data.fsample;       %sample rate of data required to set up certain detectors
+cfg.include = 'default_eeg';    %default (may be left out)
+
+%get the default detector set
+cfg_detector_set_default=st_get_default_detector_set(cfg);
+```
+
+This results in a structure like this:
+```
+cfg_detector_set_default = 
+
+  struct with fields:
+
+       number: 9
+        label: {'highamp'  'lowamp'  'lowfreq'  'highfreq'  'jump'  'flatline'  'deviant'  'similar'  'similar2'}
+    detectors: {[1×1 struct]  [1×1 struct]  [1×1 struct]  [1×1 struct]  [1×1 struct]  [1×1 struct]  [1×1 struct]  [1×1 struct]  [1×1 struct]}
+         elec: [1×1 struct]
+```
+It's also possible to specify which of the default detectors you wish to include:
+```
+cfg=[];
+cfg.elec=elec;
+cfg.fsample=data.fsample; 
+cfg.include={'highamp','jump','deviant'}; %cell with names of desired detectors
+
+cfg_detector_set_default_simple=st_get_default_detector_set(cfg)
+```
+The information provided in _cfg_ influences which detectors are returned and some of their details:
+
+* _cfg.fsample_ affects the frequency range of the _highfreq_ detector (considering Nyquist frequency). If _fsample_ is too low, the _highfreq_ detector is not returned
+* _cfg.elec_ affects which channels are considered neighbors for the _deviant_ and _similar_ detectors. If there are fewer than 3 channels, these detectors are not returned (i.e., with only 1 or 2 channels, meaningful comparisons to neigboring channels cannot be performed)
+
+## Individual Detectors
+
+Each detector contains specifications on how to process the data. Inspect a detector of the default detector set:
+```
+%inspect a particular detector (e.g., lowfreq)...
+detector_lowfreq_ind=find(strcmp(cfg_detector_set_default.label,'lowfreq')); %get index
+cfg_detector_set_default.detectors{detector_lowfreq_ind}
+
+ans = 
+
+  struct with fields:
+
+    label: 'lowfreq'        %name of detector
+       ft: [1×1 struct]     %ft -> FieldTrip processing
+       st: [1×1 struct]     %st -> SleepTrip processing
+```
+The detector's specifcations are distributed across the _ft_ and/or _st_ fields.
+
+### _ft_: instructions for FieldTrip's _ft_preprocessing_
+
+First, the (optional) _ft_ field contains instructions that will be passed to FieldTrip's _ft_preprocessing_:
+```
+cfg_detector_set_default.detectors{detector_lowfreq_ind}.ft
+
+ans = 
+
+  struct with fields:
+
+    bpfilter: 'yes'         %bandpass filter on
+      bpfreq: [0.3000 15]   %bandpass filter range
+     hilbert: 'abs'         %magnitude of Hilbert transform (amplitude envelope of filtered signal)
+      boxcar: 0.2000        %smoothing
+```
+
+**In general, the _ft_ field is used to transform the data using signal processing options already provided by FieldTrip.**
+
+In the example above, the smoothed envelope of the 0.3-15 Hz band-pass filtered signal is extracted.
+
+In principle, all valid options for _ft_preprocessing_ are supported. See [https://github.com/fieldtrip/fieldtrip/blob/release/ft_preprocessing.m](https://github.com/fieldtrip/fieldtrip/blob/release/ft_preprocessing.m) for full details. In practice only a subset of options will be of use for artifact detection. 
+
+Note that:
+* the _ft_ field is optional: if not provided processing will proceed directly to the _st_ field
+* the _ft_ field, when present, is always evaluated before the _st_ field
+* _ft_preprocessing_ sets several fields to defaults if not explicitly provided (e.g., filter orders when filtering)
+
+### _st_: instructions for SleepTrip
+Second, the (required) _st_ field contains instructions that will be evaluated by SleepTrip itself:
+
+```
+cfg_detector_set_default.detectors{detector_lowfreq_ind}.st
+
+ans = 
+
+  struct with fields:
+
+                method: 'threshold'
+                zscore: 'yes'
+    thresholddirection: 'above'
+        thresholdvalue: 8
+       paddingduration: 3
+         mergeduration: 1
+```
+
+**The _st_ field is used to both (further) transform the data and to specify detection criteria.**
+
+In the example above, the input signal is first z-scored. Then, signal parts exceeding a value of 8 are flagged, extended on either side by 3 s, and merged if gaps between them are below 1 s.
+
+Combined with the transformations already carried out by instructions in the _ft_ field, this detector essentially looks for signal parts where the envelope of the 0.3-15 Hz band-pass-filtered signal exceeds a z-score of 8. Because low-frequency artifacts typically begin/end somewhat before/after this threshold is reached, they are padded by 3 s on either side.
+
+Note that:
+* SleepTrip sets several fields to defaults if not explicitly provided
+
+Below follows a list of currently available options.
+
+detection method:
+* _st.method_: basic detection approach. Either 'threshold' (= compare signal to threshold value(s)) or 'neighbours' (= compare signal to neighbors)
+
+timing parameters:
+ * _st.minduration_: minimum duration of event, in seconds (default: 0)
+ * _st.maxduration_: maximum duration of event, in seconds (default: inf)
+ * _st.paddingduration_: amount of padding/extension on both sides of event, in seconds (default: 0 [=no padding])
+ * _st.mergeduration_: interval between events (after padding) within which events are merged, in seconds (default: 0 [=no merging])
+
+When _st.method_ is 'threshold':
+
+1. signal processing (evaluated in the following order):
+* _st.diff_: 'yes, 'no' (default). Takes signal gradient/derivative (_diff_ function)
+* _st.abs_:  'yes, 'no' (default). Takes absolute value of signal (_abs_ function)
+* _st.zscore_: 'yes, 'no' (default). Takes z-score of signal (_zscore_ function)
+
+2. threshold evaluation:
+* _st.thresholdvalue_: single number or vector of length 2, depending on _st.thresholddirection_
+* _st.thresholddirection_: 'above', 'below' or 'between' (e.g., 'above' means that signal above _thresholdvalue_ is flagged as potential artifact)
+
+When _st.method_ is 'neighbours':
+1. general:
+* _st.neighbours_: a FieldTrip neighborhood structure indicating channel pairs to consider
+* _st.segmentlength_: length of window within which to compare signals (default: 30 s)
+
+2. signal comparison:
+* _st.metric_: pairwise operation between signals. 'correlation' (Pearson correlation), 'maxabsdiff' (maximum absolute value of difference wave)
+
+3. threshold evaluation:
+* _st.thresholdvalue_: single number
+* _st.thresholddirection_: 'above', 'below' (e.g., 'above' means that **channel pairs** with _st.metric_ above _thresholdvalue_ are flagged)
+* _st.channelthreshold_: proportion of flagged **channel pairs** required to flag **channel** as artifact
+
+As an example, the _st_ part of the default 'deviant' detector has fields set as follows:
+
+```
+method: 'neighbours'
+metric: 'correlation'
+elec: [1×1 struct]
+neighbours: [1×64 struct]
+thresholddirection: 'below'
+thresholdvalue: 0.3000
+channelthreshold: 0.5000
+mergeduration: 60
+```
+
+This means:
+* for all channel pairs specified by the neighborhood structure and for every 30 s window (the default), calculate the Pearson correlation
+* flag channel pairs where the correlation is below 0.3 (=unrealistically low for scalp EEG)
+* label channel artifactual when more than 50% of channel pairs it belongs to were flagged (=poorly related to majority of neighboring sensors)
+* merge events if gap <60 s (=assume poor signal between detected artifact blocks)
+
+# Custom Detector Sets
+
+## Modifying an existing detector set
+
+Use plain Matlab code to adjust particular settings of an existing detector set, e.g. from the default detector set:
+
+```
+%alter the bandpass range of the low-frequency detector
+cfg_detector_set_default.detectors{detector_lowfreq_ind}.ft.bpfreq = [0.3 10];
+```
+
+## Creating a Custom Detector Set
+
+For full flexibility, a detector set with custom individual detectors can be built from scratch. This could be a detector set optimized for various artifact types unique to a particular dataset, a detector set comprising different variations of the same detector, or any other combination of detectors that is deemed useful.
+
+As a brief example, assume we're interested in detecting high-frequency artifacts but we're unsure of the optimal frequency range. First, build two detectors with different frequency ranges:
+
+```
+%---detector 1---
+my_detector1=[]; %intialize
+my_detector1.label='mydetector1'; %provide a name
+
+%field "ft":
+my_detector1.ft.bpfilter='yes'; 
+my_detector1.ft.bpfreq=[40 80]; 
+my_detector1.ft.hilbert='abs'; 
+my_detector1.ft.boxcar = 0.2; %smooth the amplitude envelope using specified window size
+
+%field "st"
+my_detector1.st.method='threshold';
+my_detector1.st.zscore='yes';
+my_detector1.st.thresholddirection='above';
+my_detector1.st.thresholdvalue =3;
+
+%---detector 2---
+my_detector2=my_detector1;
+my_detector2.label='mydetector2'; %unique name needed
+my_detector2.ft.bpfreq=[50 80]; %adjust frequency range
+
+```
+Second, combine the individual detectors into a detector set using _st_combine_detectors_ (also required with a single detector):
+
+```
+%create detector set
+my_detector_set=st_combine_detectors({my_detector1,my_detector2}); %cell array of detectors to combine into set
+
+my_detector_set = 
+
+  struct with fields:
+
+       number: 2
+        label: {'mydetector1'  'mydetector2'}
+    detectors: {[1×1 struct]  [1×1 struct]}
+```
+Using some looping it is possible to construct a detector set that performs a parameter sweep across one or multiple detection parameters. Combined with the artifact visualization functionality of the scorebrowser, this can help pinpoint optimal detection criteria for new artifact (or other event) types. 
