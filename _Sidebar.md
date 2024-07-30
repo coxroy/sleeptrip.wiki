@@ -16,6 +16,7 @@ Scoring
 Cleaning
 * [overview](https://github.com/coxroy/sleeptrip/wiki/cleaning-overview)
 * [artifact detection - detector set](https://github.com/coxroy/sleeptrip/wiki/cleaning-detector-set)
+* [artifact detection - run detectors](https://github.com/coxroy/sleeptrip/wiki/cleaning-run-detectors)
 
 Scorebrowser
 

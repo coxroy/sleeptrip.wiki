@@ -1,12 +1,10 @@
-# Introduction
-
 The first stage of artifact detection is specifying a so-called **detector set**: a collection of individual detectors each sensitive to different kinds of artifact (e.g., low-frequency noise, high-frequency noise, signal jumps, and so on). SleepTrip offers different ways of creating detector sets, ranging from using a default detector set, to building a set of fully customized detectors.
 
 # Default Detector Set
 
 The simplest approach is to make use of the built-in default detector set, by calling _st_get_default_detector_set_. At present, the default detector set contains nine detectors.
 
-Detector parameters have been set to reasonable values based on extensive visual inspection of both low- and high-density EEG. However, no single set of parameters will be able to accommodate all datasets. **It's advisable to always inspect the results of artifact detection in your own data.**
+Detector parameters have been set to reasonable values based on extensive visual inspection of both low- and high-density EEG. However, no single set of parameters will be able to accommodate all datasets. **It's recommended to always inspect the results of artifact detection in your own data.**
 
 ## Retrieve Default Detector Set
 
@@ -24,6 +22,7 @@ cfg_detector_set_default=st_get_default_detector_set(cfg);
 ```
 
 This results in a structure like this:
+
 ```
 cfg_detector_set_default = 
 
@@ -34,7 +33,9 @@ cfg_detector_set_default =
     detectors: {[1×1 struct]  [1×1 struct]  [1×1 struct]  [1×1 struct]  [1×1 struct]  [1×1 struct]  [1×1 struct]  [1×1 struct]  [1×1 struct]}
          elec: [1×1 struct]
 ```
+
 It's also possible to specify which of the default detectors you wish to include:
+
 ```
 cfg=[];
 cfg.elec=elec;
@@ -43,6 +44,7 @@ cfg.include={'highamp','jump','deviant'}; %cell with names of desired detectors
 
 cfg_detector_set_default_simple=st_get_default_detector_set(cfg)
 ```
+
 The information provided in _cfg_ influences which detectors are returned and some of their details:
 
 * _cfg.fsample_ affects the frequency range of the _highfreq_ detector (considering Nyquist frequency). If _fsample_ is too low, the _highfreq_ detector is not returned
@@ -64,7 +66,7 @@ ans =
        ft: [1×1 struct]     %ft -> FieldTrip processing
        st: [1×1 struct]     %st -> SleepTrip processing
 ```
-The detector's specifcations are distributed across the _ft_ and/or _st_ fields.
+The detector's specifcations are contained across the _ft_ and/or _st_ fields.
 
 ### _ft_: instructions for FieldTrip's _ft_preprocessing_
 
@@ -209,11 +211,11 @@ my_detector1.st.thresholddirection='above';
 my_detector1.st.thresholdvalue =3;
 
 %---detector 2---
-my_detector2=my_detector1;
+my_detector2=my_detector1; %copy the first detector
 my_detector2.label='mydetector2'; %unique name needed
 my_detector2.ft.bpfreq=[50 80]; %adjust frequency range
-
 ```
+
 Second, combine the individual detectors into a detector set using _st_combine_detectors_ (also required with a single detector):
 
 ```
@@ -228,4 +230,13 @@ my_detector_set =
         label: {'mydetector1'  'mydetector2'}
     detectors: {[1×1 struct]  [1×1 struct]}
 ```
+
+### More options
+
+Each detector can be set up to run on particular sleep stages only:
+
+```
+my_detector.stages={'W','N1'}; %labels should match those present in the corresponding scoring
+```
+
 Using some looping it is possible to construct a detector set that performs a parameter sweep across one or multiple detection parameters. Combined with the artifact visualization functionality of the scorebrowser, this can help pinpoint optimal detection criteria for new artifact (or other event) types. 
