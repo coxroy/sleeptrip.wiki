@@ -19,6 +19,7 @@ Cleaning
     * [create detector set](https://github.com/coxroy/sleeptrip/wiki/cleaning-detector-set)
     * [run detectors](https://github.com/coxroy/sleeptrip/wiki/cleaning-run-detectors)
     * [artifact processing](https://github.com/coxroy/sleeptrip/wiki/cleaning-process-artifacts)
+    * [data repair](https://github.com/coxroy/sleeptrip/wiki/cleaning-data-repair)
 
 Scorebrowser
 

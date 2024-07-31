@@ -16,17 +16,19 @@ Below follows a brief overview of SleepTrip's main cleaning components. Consult 
 ## Artifact detection and repair
 In brief, the conceptual steps for artifact detection and repair are as follows:
 
-1. create a custom **detector set** containing multiple detectors, each sensitive to a different artifact type (e.g., high amplitudes, low-frequency noise, flatlines). Each individual detector contains low-level instructions regarding data to consider (sleep stages and channels), how data should be processed (e.g., filtering, Hilbert transform, smoothing, z-scoring), and detection criteria (e.g., amplitude and duration thresholds, merging rules). Alternatively, use or modify the included **default detector set** (_st_get_default_detector_set_).
-[**detector set** page](https://github.com/coxroy/sleeptrip/wiki/cleaning-detector-set)
+1. [**create detector set** page](https://github.com/coxroy/sleeptrip/wiki/cleaning-detector-set) create a custom **detector set** containing multiple detectors, each sensitive to a different artifact type (e.g., high amplitudes, low-frequency noise, flatlines). Each individual detector contains low-level instructions regarding data to consider (sleep stages and channels), how data should be processed (e.g., filtering, Hilbert transform, smoothing, z-scoring), and detection criteria (e.g., amplitude and duration thresholds, merging rules). Alternatively, use or modify the included **default detector set**.
 
-2. apply the detector set to your data (_st_run_detector_set_). Each individual detector returns an event table with event start and end times by channel. [**run detectors** page](https://github.com/coxroy/sleeptrip/wiki/cleaning-run-detectors)
 
-3. handle the artifacts. Convert event tables into binary channel-by-segment **artifact grids** (_st_process_detector_results_), where each segment is typically 5 s. Process the grids in various ways to generate summary statistics and two primary output grids:
+2. [**run detectors** page](https://github.com/coxroy/sleeptrip/wiki/cleaning-run-detectors) apply the detector set to your data. Each individual detector returns an event table with event start and end times by channel. 
+
+3. [**artifact processing** page](https://github.com/coxroy/sleeptrip/wiki/cleaning-process-artifacts) handle the artifacts . Convert event tables into binary channel-by-segment **artifact grids**, where each segment is typically 5 s. Process the grids in various ways to generate summary statistics and two primary output grids:
 * various **summary statistics** are calculated from the grids, including percentage of data marked artifactual for individual artifact grids, and overall percentages marked for repair and rejection
 * a **rejection grid** flags segments where the proportion of artifactual channels is deemed too high and that should be entirely removed/ignored
 * a **repair grid** flags artifactual channel-segment elements for downstream repair (via interpolation or other methods)
-4. use the _repair grid_ to repair data via interpolation or other methods (_st_repair_artifacts_)
-5. use the _rejection grid_ to select nonrejected data segments for further analysis (_st_select_data_)
+
+4. [**repair data** page](https://github.com/coxroy/sleeptrip/wiki/cleaning-data-repair) use the _repair grid_ to repair data via interpolation or other methods
+
+5. [**reject/select data** page](https://github.com/coxroy/sleeptrip/wiki/cleaning-reject-data) use the _rejection grid_ to select nonrejected data segments for further analysis
 
 For each of the aforementioned steps, numerous parameters may be set to tailor cleaning behavior to data properties and analysis goals.
 
