@@ -21,6 +21,10 @@ Cleaning
     * [artifact processing](https://github.com/coxroy/sleeptrip/wiki/cleaning-process-artifacts)
     * [data repair](https://github.com/coxroy/sleeptrip/wiki/cleaning-data-repair)
     * [data rejection/selection](https://github.com/coxroy/sleeptrip/wiki/cleaning-data-rejection-selection)
+* artifact visualization
+    * low-level
+    * data quality plots
+* independent component analysis (ICA)
 
 Scorebrowser
 

@@ -16,13 +16,12 @@ Below follows a brief overview of SleepTrip's main cleaning components. Consult 
 ## Artifact detection and repair
 In brief, the conceptual steps for artifact detection and repair are as follows:
 
-1. [**create detector set** page](https://github.com/coxroy/sleeptrip/wiki/cleaning-detector-set) create a custom **detector set** containing multiple detectors, each sensitive to a different artifact type (e.g., high amplitudes, low-frequency noise, flatlines). Each individual detector contains low-level instructions regarding data to consider (sleep stages and channels), how data should be processed (e.g., filtering, Hilbert transform, smoothing, z-scoring), and detection criteria (e.g., amplitude and duration thresholds, merging rules). Alternatively, use or modify the included **default detector set**.
-
+1. [**create detector set** page](https://github.com/coxroy/sleeptrip/wiki/cleaning-detector-set) create a **detector set** containing multiple detectors, each sensitive to a different artifact type. Each individual detector contains low-level instructions regarding data to consider, how data should be processed, and detection criteria. Use or modify the included **default detector set**, or build a custom detector set.
 
 2. [**run detectors** page](https://github.com/coxroy/sleeptrip/wiki/cleaning-run-detectors) apply the detector set to your data. Each individual detector returns an event table with event start and end times by channel. 
 
 3. [**artifact processing** page](https://github.com/coxroy/sleeptrip/wiki/cleaning-process-artifacts) handle the artifacts . Convert event tables into binary channel-by-segment **artifact grids**, where each segment is typically 5 s. Process the grids in various ways to generate summary statistics and two primary output grids:
-* various **summary statistics** are calculated from the grids, including percentage of data marked artifactual for individual artifact grids, and overall percentages marked for repair and rejection
+
 * a **rejection grid** flags segments where the proportion of artifactual channels is deemed too high and that should be entirely removed/ignored
 * a **repair grid** flags artifactual channel-segment elements for downstream repair (via interpolation or other methods)
 
@@ -44,7 +43,7 @@ SleepTrip offers both low-level and high-level artifact visualization options to
 [[/cleaning/artifacts_data_quality.jpg]]
 
 ## ICA
-ICA is another useful technique for reducing recurring or repetitive artifacts such as eye- and heart-related activity. Although ICA is available on many other platforms, the SleepTrip variant includes various additional options to make it more practical for sleep EEG:
+ICA is another useful technique for reducing recurring or repetitive artifacts such as eye- and heart-related activity. Although ICA is available on other platforms, the SleepTrip variant includes various options to make it more practical for sleep EEG:
 
 1. restrict ICA training to particular sleep stages to speed up processing. Specifically, train on the sleep stages most likely to contain artifact (suggested: W, N1, R). Later, selected artifactual components may be subtracted from the entire recording, often with qualitative improvements even for stages not part of the training data (i.e., N2, N3).
 2. prevent ICA from allocating valuable components to extremely noisy data segments or channels. To this end, the data supplied to the ICA algorithm undergoes some pre-cleaning by using default detectors to a) identify and interpolate anomalous channels and b) identify and remove noisy segments from the data.
