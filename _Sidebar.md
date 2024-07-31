@@ -20,6 +20,7 @@ Cleaning
     * [run detectors](https://github.com/coxroy/sleeptrip/wiki/cleaning-run-detectors)
     * [artifact processing](https://github.com/coxroy/sleeptrip/wiki/cleaning-process-artifacts)
     * [data repair](https://github.com/coxroy/sleeptrip/wiki/cleaning-data-repair)
+    * [data rejection/selection](https://github.com/coxroy/sleeptrip/wiki/cleaning-data-rejection-selection)
 
 Scorebrowser
 
