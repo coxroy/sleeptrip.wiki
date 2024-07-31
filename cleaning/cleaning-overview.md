@@ -26,9 +26,9 @@ In brief, the conceptual steps for artifact detection and repair are as follows:
 * a **rejection grid** flags segments where the proportion of artifactual channels is deemed too high and that should be entirely removed/ignored
 * a **repair grid** flags artifactual channel-segment elements for downstream repair (via interpolation or other methods)
 
-4. [**repair data** page](https://github.com/coxroy/sleeptrip/wiki/cleaning-data-repair) use the _repair grid_ to repair data via interpolation or other methods
+4. [**data repair** page](https://github.com/coxroy/sleeptrip/wiki/cleaning-data-repair) use the _repair grid_ to repair data via interpolation or other methods
 
-5. [**reject/select data** page](https://github.com/coxroy/sleeptrip/wiki/cleaning-reject-data) use the _rejection grid_ to select nonrejected data segments for further analysis
+5. [**data rejection/selection** page](https://github.com/coxroy/sleeptrip/wiki/cleaning-data-rejection-selection) use the _rejection grid_ to select nonrejected data segments for further analysis
 
 For each of the aforementioned steps, numerous parameters may be set to tailor cleaning behavior to data properties and analysis goals.
 

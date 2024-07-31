@@ -67,7 +67,7 @@ cfg_artifacts.channelexpandthresh = 0.75;
 
 - **If _channelexpandthresh_ is not set, it defaults to Inf, meaning no spatial artifact expansion is performed.**
 
-- the definition of "neighboring channels" is determined by a FieldTrip neighborhood structure. By default, SleepTrip creates a neighborhood structure from _elec_, such that each channel has at least a minimum number of neighbors (2 or 3 for high-density montages). **Therefore, it is important that channel positions in _elec_ are correct.** Alternatively, a custom neighborhood structure can be supplied by setting _cfg_artifacts.neighbours_.
+- the definition of "neighboring channels" is determined by a FieldTrip neighborhood structure. By default, SleepTrip creates a neighborhood structure from _elec_, such that each channel has at least a minimum number of neighbors (2 or 3 for high-density montages). **Therefore, it is important that channel coordinates in _elec_ are correct.** Alternatively, a custom neighborhood structure can be supplied by setting _cfg_artifacts.neighbours_.
 
 # Artifact Processing Output
 
