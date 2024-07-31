@@ -17,9 +17,9 @@ Below follows a brief overview of SleepTrip's main cleaning components. Consult 
 In brief, the conceptual steps for artifact detection and repair are as follows:
 
 1. create a custom **detector set** containing multiple detectors, each sensitive to a different artifact type (e.g., high amplitudes, low-frequency noise, flatlines). Each individual detector contains low-level instructions regarding data to consider (sleep stages and channels), how data should be processed (e.g., filtering, Hilbert transform, smoothing, z-scoring), and detection criteria (e.g., amplitude and duration thresholds, merging rules). Alternatively, use or modify the included **default detector set** (_st_get_default_detector_set_).
-[more details](https://github.com/coxroy/sleeptrip/wiki/cleaning-detector-set)
+[**detector set** page](https://github.com/coxroy/sleeptrip/wiki/cleaning-detector-set)
 
-2. apply the detector set to your data (_st_run_detector_set_). Each individual detector returns an event table with event start and end times by channel.
+2. apply the detector set to your data (_st_run_detector_set_). Each individual detector returns an event table with event start and end times by channel. [**run detectors** page](https://github.com/coxroy/sleeptrip/wiki/cleaning-run-detectors)
 
 3. handle the artifacts. Convert event tables into binary channel-by-segment **artifact grids** (_st_process_detector_results_), where each segment is typically 5 s. Process the grids in various ways to generate summary statistics and two primary output grids:
 * various **summary statistics** are calculated from the grids, including percentage of data marked artifactual for individual artifact grids, and overall percentages marked for repair and rejection
