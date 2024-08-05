@@ -1,19 +1,20 @@
-Once [**artifact detection**](https://github.com/coxroy/sleeptrip/wiki/cleaning-run-detectors) has been run, the next step is to **process or handle** the raw artifacts using _st_process_detector_results_. This function takes `cfg_artifacts` as input, and returns `cfg_artifacts` as output.
+Once [**artifact detection**](https://github.com/coxroy/sleeptrip/wiki/cleaning-run-detectors) has been run, the raw artifacts are further **processed** using _st_process_detector_results_. This function takes `cfg_artifacts` as input, and returns an enriched `cfg_artifacts` as output.
 
-The (potentially very long) tables of raw event start/stop times across all detectors and channels often aren't very useful by themselves (with the exception of event visualization). The function _st_process_detector_results_:
+The often long tables of raw event start/stop times across all detectors and channels usually aren't very helpful by themselves - with the important exception of event visualization. To turn raw artifact information into a shape useful for further processing, the function _st_process_detector_results_:
+
 - converts the raw/continuous artifacts to a grid-like representation (channels X segments)
 - (optionally) expands artifacts across time and/or space
 - labels segments for rejection ("_rejection grid_")
 - labels channel-segment pairs for repair ("_repair grid_")
-- calculates various descriptive statistics
+- calculates artifact summary statistics
 
 Different configuration options allow tailoring artifact handling to data properties or analysis goals.
 
 # Artifact Processing Options
 
-After running _st_run_detector_set_, specify one or more new fields in `cfg_artifacts` that instruct how the raw artifacts should be processed. Then pass `cfg_artifacts` to _st_process_detector_results_.
+After running _st_run_detector_set_, set one or more new fields in `cfg_artifacts` specifying how the raw artifacts should be processed. Then pass `cfg_artifacts` to _st_process_detector_results_.
 
-The output from this function contains, among other things, the **rejection** and **repair** grids that will be used for downstream cleaning, data selection, and visualization.
+The output from this function is an enriched `cfg_artifacts` containing, among other things, the **rejection** and **repair** grids that are used for downstream cleaning, data selection, and visualization.
 
 - the **rejection grid** specifies segments where the proportion of artifactual channels is deemed too high: these segments are marked for rejection (i.e., downstream removal).
 - the **repair grid** specifies channel-segment elements for downstream repair (e.g., interpolation). The repair grid _excludes_ segments already labeled in the rejection grid, since segments marked for rejection typically contain too many noisy channels to allow meaningful repair.
@@ -71,7 +72,7 @@ cfg_artifacts.channelexpandthresh = 0.75;
 
 # Artifact Processing Output
 
- The details of _st_process_detector_results_'s output will not be of direct relevance to most users, but for completeness an overview follows.
+ The details of _st_process_detector_results_'s output are not of direct relevance to most users, but for completeness an overview follows.
 
  Assuming detection output is stored in `cfg_artifacts`, the top-level structure looks like this:
 
@@ -98,7 +99,7 @@ cfg_artifacts =
       scoring_artifact_level: [1×1 struct]
  ```
 
-This is essentially the same structure as returned by _st_run_detector_set_ but with several new fields added. Some of these may have been explicitly set by the user; others may have been set during the call to _st_process_detector_results_ using default values.
+This is essentially the same structure as returned by _st_run_detector_set_ but with several new fields added. Some of these may have been explicitly set by the user; others have been set during the call to _st_process_detector_results_ using default values.
 
 In addition, the `artifacts` subfield contains several new elements:
 
@@ -169,9 +170,9 @@ ans =
     {'grid_merged'}    {'E1001'}    26575    26610     34.996 
     {'grid_merged'}    {'E1001'}    26730    27390        660 
 ```
-These tables are used for visualizing grid-based infromation in the scorebrowser.
+These tables are used for visualizing grid-based information in the scorebrowser.
 
-## Artifact Statistics
+## Artifact Summary Statistics
 
 Descriptive statistics of (grid-based) artifacts are contained within the subfield `artifacts.summary`. This table is used for the data quality plot.
 ```

@@ -23,7 +23,7 @@ Cleaning
     * [data rejection/selection](https://github.com/coxroy/sleeptrip/wiki/cleaning-data-rejection-selection)
 * artifact visualization
     * low-level
-    * data quality plots
+    * [data quality plot](https://github.com/coxroy/sleeptrip/wiki/cleaning-quality-plot)
 * independent component analysis (ICA)
 
 Scorebrowser

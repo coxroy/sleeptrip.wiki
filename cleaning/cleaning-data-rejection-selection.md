@@ -1,4 +1,4 @@
-Once artifacts have undergone [**grid-based processing**](https://github.com/coxroy/sleeptrip/wiki/cleaning-process-artifacts), _st_select_data_ may be used to remove data segments marked for rejection (or equivalently, to select data segments not marked for rejection). This function takes a `cfg` and `data` as inputs. Output is a `data` structure containing either pseudocontinuous or trial-based data depending on settings.
+Once artifacts have undergone [**grid-based processing**](https://github.com/coxroy/sleeptrip/wiki/cleaning-process-artifacts), _st_select_data_ is used to remove data segments marked for rejection (or equivalently, to select data segments not marked for rejection). This function takes a `cfg` and `data` as inputs. Output is a `data` structure containing either pseudocontinuous or trial-based data depending on settings.
 
 - data may be returned in trial format (i.e., separating each uninterrupted data bout) or pseudocontinuous (i.e., concatenated trials)
 - returned trials may be requested to have a minimum duration.

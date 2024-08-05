@@ -1,4 +1,4 @@
-Once artifacts have undergone [**grid-based processing**](https://github.com/coxroy/sleeptrip/wiki/cleaning-process-artifacts), data may be repaired using _st_repair_artifacts_. This function takes `cfg_artifacts` and `data` as inputs. Output is a `data` structure with the same dimensions as the input _data_.
+Once artifacts have undergone [**grid-based processing**](https://github.com/coxroy/sleeptrip/wiki/cleaning-process-artifacts), data is repaired using _st_repair_artifacts_. This function takes `cfg_artifacts` and `data` as inputs. Output is a `data` structure with the same dimensions as the input _data_.
 
 - data repair typically makes use of the **repair grid**, which specifies the artifactual channels at each segment. Importantly, data repair proceeds segment-wise, such that at each segment only those channels labeled artifactual are repaired.
 
