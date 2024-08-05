@@ -1,15 +1,17 @@
-Once a [**detector set**](https://github.com/coxroy/sleeptrip/wiki/cleaning-detector-set) has been set up, the next stage is to **run artifact detection** using _st_run_detector_set_. This function runs each of the individual detectors present in the detector set on a dataset, and returns event tables with event start and end times by channel for each detector. 
+Once a [**detector set**](https://github.com/coxroy/sleeptrip/wiki/cleaning-detector-set) has been set up, the next stage is to **run artifact detection** using _st_run_detector_set_. This function takes `cfg_detector_set` and `data` as input, and returns `cfg_artifacts` as output.
+
+_st_run_detector_set_ function runs each of the individual detectors present in the detector set on a dataset, and returns event tables with event start and end times by channel for each detector. 
 
 # Run Artifact Detection
 
-To perform artifact detection, run _st_run_detector_set_ using these steps.
+To perform artifact detection, run _st_run_detector_set_ as follows.
 
-First, have the following variables read (each of these may be named differently):
-- _cfg_detector_set_ (configuration of individual detectors and detection criteria)
-- _scoring_ (should match _data_)
-- _data_ (should match _scoring_)
+First, have the following variables ready:
+- `cfg_detector_set` (configuration of individual detectors and detection criteria)
+- `scoring` (should match `data`)
+- `data` (should match `scoring`)
 
-Next, add the _scoring_ information to _cfg_detector_set_, and call _st_run_detector_set_.
+Next, add the `scoring` information to `cfg_detector_set`, and call _st_run_detector_set_.
 
 ```
 %add scoring to detector set
@@ -18,13 +20,16 @@ cfg_detector_set.scoring=scoring;
 %run detection and store output in cfg_artifacts
 cfg_artifacts=st_run_detector_set(cfg_detector_set,data);
 ```
-- the _scoring_ field in _cfg_detector_set_ is required for _st_run_detector_set_ to run. This is because _cfg_detector_set_ may contain instructions to run detection on specific sleep stages only. The _scoring_ field will also be used by downstream functions.
-- if a _scoring_ is not available because the data have not yet been scored, a dummy scoring can be created using _st_scoringdummy_ (see [scoring-other](https://github.com/coxroy/sleeptrip/wiki/scoring-other))
- - _cfg_artifacts_ is a new configuration containing, among many things, the actual artifact information
+
+- the `scoring` field in `cfg_detector_set` must be supplied, since `cfg_detector_set` could contain instructions to run detection on specific sleep stages only. The `scoring` field is also be used by other downstream functions.
+
+- if a `scoring` is not available because the data have not yet been scored, a dummy scoring can be created using _st_scoringdummy_ (see [scoring-other](https://github.com/coxroy/sleeptrip/wiki/scoring-other))
+
+ - `cfg_artifacts` is a new configuration that contains information on detected artifacts
 
  # Artifact Detection Output
 
- The details of _st_run_detector_set_'s output will not be of direct relevance to most users, but a brief overview follows.
+ Details of _st_run_detector_set_'s output will not be of direct relevance to most users, but a brief overview follows.
 
  Assuming detection output is stored in `cfg_artifacts`, the top-level structure looks like this:
 
@@ -39,7 +44,7 @@ cfg_artifacts =
             elec: [1×1 struct] %elec config
          scoring: [1×1 struct] %scoring
  ```
-The _artifacts_ field presently holds a single subfield:
+The `artifacts` field presently holds a single subfield:
 
 ```
 cfg_artifacts.artifacts
@@ -50,7 +55,7 @@ ans =
 
     raw_events: [1×1 struct] %raw/continuous artifacts details
 ```
-The _raw_events_ subfield holds further subfields for each of the detectors (here, only two):
+The `raw_events` subfield holds further subfields for each of the detectors (here, only two):
 
 ```
 cfg_artifacts.artifacts.raw_events
@@ -63,7 +68,7 @@ ans =
     deviant: [1×1 struct]
 ```
 
-Inspecting the _highamp_ detector:
+Inspecting the `highamp` detector:
 ```
 cfg_artifacts.artifacts.raw_events.highamp
 

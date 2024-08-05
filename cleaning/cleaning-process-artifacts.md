@@ -1,4 +1,4 @@
-Once [**artifact detection**](https://github.com/coxroy/sleeptrip/wiki/cleaning-run-detectors) has been run, the next step is to **process or handle** the raw artifacts using _st_process_detector_results_.
+Once [**artifact detection**](https://github.com/coxroy/sleeptrip/wiki/cleaning-run-detectors) has been run, the next step is to **process or handle** the raw artifacts using _st_process_detector_results_. This function takes `cfg_artifacts` as input, and returns `cfg_artifacts` as output.
 
 The (potentially very long) tables of raw event start/stop times across all detectors and channels often aren't very useful by themselves (with the exception of event visualization). The function _st_process_detector_results_:
 - converts the raw/continuous artifacts to a grid-like representation (channels X segments)
@@ -11,7 +11,7 @@ Different configuration options allow tailoring artifact handling to data proper
 
 # Artifact Processing Options
 
-After running _st_run_detector_set_, specify one or more new fields in _cfg_artifacts_ that instruct how the raw artifacts should be processed. Then pass _cfg_artifacts_ to _st_process_detector_results_.
+After running _st_run_detector_set_, specify one or more new fields in `cfg_artifacts` that instruct how the raw artifacts should be processed. Then pass `cfg_artifacts` to _st_process_detector_results_.
 
 The output from this function contains, among other things, the **rejection** and **repair** grids that will be used for downstream cleaning, data selection, and visualization.
 
@@ -23,21 +23,21 @@ Partition the data into 5-s segments, and label a segment artifactual if > 25% o
 
 ```
 %set segment length in seconds
-cfg_artifacts.segment_length = 5; %also the default
+cfg_artifacts.segment_length = 5;   %also the default
 cfg_artifacts.segmentrejectthresh = 0.25;
 
 %process the events
 cfg_artifacts=st_process_detector_results(cfg_artifacts);
 ```
-- **If _segmentrejectthresh_ is not set, it defaults to Inf, meaning no segment rejection is performed.**
+- **If `segmentrejectthresh` is not set, it defaults to Inf, meaning no segment rejection is performed.**
 
-By default, a grid element (channel x segment) is set to artifact when it contains > 0 s of raw artifact. Alternatively, specify the minimum proportion of raw artifact a grid element should contain before labeling it as artifact.
+By default, a grid element (channel x segment) is set to artifact when it contains > 0 s of raw artifact. Alternatively, specify `minimum_segment_coverage` to control the minimum proportion of raw artifact a grid element should contain before labeling it as artifact.
 
 ```
 cfg_artifacts.minimum_segment_coverage = 0.5; % > 50% of segment should contain raw artifact
 ```
 
-By default, all detectors present in _cfg_artifacts_ are considered when creating grids. Alternatively, specify which detectors to include when creating grids.
+By default, all detectors present in `cfg_artifacts` are considered when creating grids. Alternatively, specify 'merge_detectors' to control which detectors to include when creating grids.
 
 ```
 cfg_artifacts.merge_detectors = {'highamp','lowamp'}; %other detectors present will be ignored
@@ -45,29 +45,29 @@ cfg_artifacts.merge_detectors = {'highamp','lowamp'}; %other detectors present w
 
 ## Temporal Artifact Expansion / Bad Channel Detection
 
-When a channel contains artifactual segments for a large proportion of the recording, it may be desirable to label that channel artifactual for the entire recording. The _badchannelthresh_ parameter specifies the mimimum required proportion of _unrejected_ segments marked as artifact, in order to set the remaining segments of that channel to artifact.
+When a channel contains artifactual segments for a large proportion of the recording, it may be desirable to label that channel artifactual for the entire recording. The `badchannelthresh` parameter specifies the mimimum required proportion of _unrejected_ segments marked as artifact, in order to set the remaining segments of that channel to artifact.
 
 ```
 cfg_artifacts.badchannelthresh = 0.25;
 ```
 
-- **If _badchannelthresh_ is not set, it defaults to Inf, meaning no temporal artifact expansion is performed.**
+- **If `badchannelthresh` is not set, it defaults to Inf, meaning no temporal artifact expansion is performed.**
 
-- only _unrejected_ segments are considered to prevent bad channel detection from being driven by segments already marked for rejection. For example, if the second half of a recording contains heavy noise across all channels (and the corresponding segments have been marked for rejection), it is usually not desirable that a _badchannelthresh_ value of 0.5 results in marking the first half of the data as artifactual.
+- only _unrejected_ segments are considered to prevent bad channel detection from being driven by segments already marked for rejection. For example, if the second half of a recording contains heavy noise across all channels (and the corresponding segments have been marked for rejection), it is usually not desirable that a `badchannelthresh` value of 0.5 results in marking the first half of the data as artifactual.
 
 ## Spatial Artifact Expansion
 
 **Spatial artifact expansion has only been tested for high-density recordings**
 
-It may occur that a channel is not labeled as artifact for a given segment, while most of its neighboring channels are. In this case, it may be desirable to still label this channel as artifactual. The _channelexpandthresh_ parameter specifies the minimum required proportion of neighboring channels marked as artifact, in order to set a (previously unmarked) channel to artifact.
+It may occur that a channel is not labeled as artifact for a given segment, while most of its neighboring channels are. In this case, it may be desirable to still label this channel as artifactual. The `channelexpandthresh` parameter specifies the minimum required proportion of neighboring channels marked as artifact, in order to set a (previously unmarked) channel to artifact.
 
 ```
 cfg_artifacts.channelexpandthresh = 0.75;
 ```
 
-- **If _channelexpandthresh_ is not set, it defaults to Inf, meaning no spatial artifact expansion is performed.**
+- **If `channelexpandthresh` is not set, it defaults to Inf, meaning no spatial artifact expansion is performed.**
 
-- the definition of "neighboring channels" is determined by a FieldTrip neighborhood structure. By default, SleepTrip creates a neighborhood structure from _elec_, such that each channel has at least a minimum number of neighbors (2 or 3 for high-density montages). **Therefore, it is important that channel coordinates in _elec_ are correct.** Alternatively, a custom neighborhood structure can be supplied by setting _cfg_artifacts.neighbours_.
+- the definition of "neighboring channels" is determined by a FieldTrip neighborhood structure. By default, SleepTrip creates a neighborhood structure from _elec_, such that each channel has at least a minimum number of neighbors (2 or 3 for high-density montages). **Therefore, it is important that channel coordinates in `elec` are correct.** Alternatively, a custom neighborhood structure can be supplied by setting `cfg_artifacts.neighbours`.
 
 # Artifact Processing Output
 
@@ -100,7 +100,7 @@ cfg_artifacts =
 
 This is essentially the same structure as returned by _st_run_detector_set_ but with several new fields added. Some of these may have been explicitly set by the user; others may have been set during the call to _st_process_detector_results_ using default values.
 
-In addition, the _artifacts_ subfield contains several new elements:
+In addition, the `artifacts` subfield contains several new elements:
 
 ```
 cfg_artifacts.artifacts
@@ -117,7 +117,7 @@ ans =
 ```
 ## Artifact Grids
 
-Details of grid-based processing are contained within the _artifacts.grid_ subfield:
+Details of grid-based processing are contained within the `artifacts.grid` subfield:
 
 ```
 cfg_artifacts.artifacts.grid
@@ -173,7 +173,7 @@ These tables are used for visualizing grid-based infromation in the scorebrowser
 
 ## Artifact Statistics
 
-Descriptive statistics of (grid-based) artifacts are contained within the subfield _artifacts.summary_. This table is used for the data quality plot.
+Descriptive statistics of (grid-based) artifacts are contained within the subfield `artifacts.summary`. This table is used for the data quality plot.
 ```
 cfg_artifacts.artifacts.summary(:,[1 2 5 6]) %showing limited columns
 

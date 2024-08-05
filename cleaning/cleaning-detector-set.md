@@ -8,7 +8,7 @@ Detector parameters have been set to reasonable values based on extensive visual
 
 ## Retrieve Default Detector Set
 
-Having a _data_ and _elec_ variable available, specify a cfg:
+Having a `data` and `elec` variable available, specify a `cfg`:
 
 ```
 %build a cfg
@@ -34,7 +34,7 @@ cfg_detector_set_default =
          elec: [1×1 struct]
 ```
 
-It's also possible to specify which of the default detectors you wish to include:
+It's also possible to specify which of the default detectors you wish to include via `cfg.include`:
 
 ```
 cfg=[];
@@ -45,10 +45,10 @@ cfg.include={'highamp','jump','deviant'}; %cell with names of desired detectors
 cfg_detector_set_default_simple=st_get_default_detector_set(cfg)
 ```
 
-The information provided in _cfg_ influences which detectors are returned and some of their details:
+The information provided in `cfg` influences which detectors are returned and some of their details:
 
-* _cfg.fsample_ affects the frequency range of the _highfreq_ detector (considering Nyquist frequency). If _fsample_ is too low, the _highfreq_ detector is not returned
-* _cfg.elec_ affects which channels are considered neighbors for the _deviant_ and _similar_ detectors. If there are fewer than 3 channels, these detectors are not returned (i.e., with only 1 or 2 channels, meaningful comparisons to neigboring channels cannot be performed)
+* `cfg.fsample` affects the frequency range of the _highfreq_ detector (considering Nyquist frequency). If _fsample_ is too low, the _highfreq_ detector is not returned
+* `cfg.elec` affects which channels are considered neighbors for the _deviant_ and _similar_ detectors. If there are fewer than 3 channels, these detectors are not returned (i.e., with only 1 or 2 channels, meaningful comparisons to neigboring channels cannot be performed)
 
 ## Individual Detectors
 
@@ -66,11 +66,11 @@ ans =
        ft: [1×1 struct]     %ft -> FieldTrip processing
        st: [1×1 struct]     %st -> SleepTrip processing
 ```
-The detector's specifcations are contained across the _ft_ and/or _st_ fields.
+The detector's specifcations are contained across the `ft` and/or `st` fields.
 
-### _ft_: instructions for FieldTrip's _ft_preprocessing_
+### `ft`: instructions for FieldTrip's _ft_preprocessing_
 
-First, the (optional) _ft_ field contains instructions that will be passed to FieldTrip's _ft_preprocessing_:
+First, the (optional) `ft` field contains instructions that will be passed to FieldTrip's _ft_preprocessing_:
 ```
 cfg_detector_set_default.detectors{detector_lowfreq_ind}.ft
 
@@ -84,19 +84,19 @@ ans =
       boxcar: 0.2000        %smoothing
 ```
 
-**In general, the _ft_ field is used to transform the data using signal processing options already provided by FieldTrip.**
+**In general, the `ft` field is used to transform the data using signal processing options already provided by FieldTrip.**
 
 In the example above, the smoothed envelope of the 0.3-15 Hz band-pass filtered signal is extracted.
 
-In principle, all valid options for _ft_preprocessing_ are supported. See [https://github.com/fieldtrip/fieldtrip/blob/release/ft_preprocessing.m](https://github.com/fieldtrip/fieldtrip/blob/release/ft_preprocessing.m) for full details. In practice only a subset of options will be of use for artifact detection. 
+All valid options for _ft_preprocessing_ are supported. See [https://github.com/fieldtrip/fieldtrip/blob/release/ft_preprocessing.m](https://github.com/fieldtrip/fieldtrip/blob/release/ft_preprocessing.m) for full details. In practice only a subset of options will be of use for artifact detection. 
 
 Note that:
-* the _ft_ field is optional: if not provided processing will proceed directly to the _st_ field
-* the _ft_ field, when present, is always evaluated before the _st_ field
+* the `ft` field is optional: if not provided processing will proceed directly to the `st` field
+* the `ft` field, when present, is always evaluated before the `st` field
 * _ft_preprocessing_ sets several fields to defaults if not explicitly provided (e.g., filter orders when filtering)
 
-### _st_: instructions for SleepTrip
-Second, the (required) _st_ field contains instructions that will be evaluated by SleepTrip itself:
+### `st`: instructions for SleepTrip
+Second, the (required) `st` field contains instructions that will be evaluated by SleepTrip itself:
 
 ```
 cfg_detector_set_default.detectors{detector_lowfreq_ind}.st
@@ -113,11 +113,11 @@ ans =
          mergeduration: 1
 ```
 
-**The _st_ field is used to both (further) transform the data and to specify detection criteria.**
+**The `st` field is used to both (further) transform the data and to specify detection criteria.**
 
 In the example above, the input signal is first z-scored. Then, signal parts exceeding a value of 8 are flagged, extended on either side by 3 s, and merged if gaps between them are below 1 s.
 
-Combined with the transformations already carried out by instructions in the _ft_ field, this detector essentially looks for signal parts where the envelope of the 0.3-15 Hz band-pass-filtered signal exceeds a z-score of 8. Because low-frequency artifacts typically begin/end somewhat before/after this threshold is reached, they are padded by 3 s on either side.
+Combined with the transformations already carried out by instructions in the `ft` field, this detector essentially looks for signal parts where the envelope of the 0.3-15 Hz band-pass-filtered signal exceeds a z-score of 8. Because low-frequency artifacts typically begin/end somewhat before/after this threshold is reached, they are padded by 3 s on either side.
 
 Note that:
 * SleepTrip sets several fields to defaults if not explicitly provided
@@ -125,39 +125,39 @@ Note that:
 Below follows a list of currently available options.
 
 detection method:
-* _st.method_: basic detection approach. Either 'threshold' (= compare signal to threshold value(s)) or 'neighbours' (= compare signal to neighbors)
+* `st.method`: basic detection approach. Either 'threshold' (= compare signal to threshold value(s)) or 'neighbours' (= compare signal to neighbors)
 
 timing parameters:
- * _st.minduration_: minimum duration of event, in seconds (default: 0)
- * _st.maxduration_: maximum duration of event, in seconds (default: inf)
- * _st.paddingduration_: amount of padding/extension on both sides of event, in seconds (default: 0 [=no padding])
- * _st.mergeduration_: interval between events (after padding) within which events are merged, in seconds (default: 0 [=no merging])
+ * `st.minduration`: minimum duration of event, in seconds (default: 0)
+ * `st.maxduration`: maximum duration of event, in seconds (default: inf)
+ * `st.paddingduration`: amount of padding/extension on both sides of event, in seconds (default: 0 [=no padding])
+ * `st.mergeduration`: interval between events (after padding) within which events are merged, in seconds (default: 0 [=no merging])
 
-When _st.method_ is 'threshold':
+When `st.method` is 'threshold':
 
 1. signal processing (evaluated in the following order):
-* _st.diff_: 'yes, 'no' (default). Takes signal gradient/derivative (_diff_ function)
-* _st.abs_:  'yes, 'no' (default). Takes absolute value of signal (_abs_ function)
-* _st.zscore_: 'yes, 'no' (default). Takes z-score of signal (_zscore_ function)
+* `st.diff`: 'yes, 'no' (default). Takes signal gradient/derivative (_diff_ function)
+* `st.abs`:  'yes, 'no' (default). Takes absolute value of signal (_abs_ function)
+* `st.zscore`: 'yes, 'no' (default). Takes z-score of signal (_zscore_ function)
 
 2. threshold evaluation:
-* _st.thresholdvalue_: single number or vector of length 2, depending on _st.thresholddirection_
-* _st.thresholddirection_: 'above', 'below' or 'between' (e.g., 'above' means that signal above _thresholdvalue_ is flagged as potential artifact)
+* `st.thresholdvalue`: single number or vector of length 2, depending on `st.thresholddirection`
+* `st.thresholddirection`: 'above', 'below' or 'between' (e.g., 'above' means that signal above `thresholdvalue` is flagged as potential artifact)
 
-When _st.method_ is 'neighbours':
+When `st.method` is 'neighbours':
 1. general:
-* _st.neighbours_: a FieldTrip neighborhood structure indicating channel pairs to consider
-* _st.segmentlength_: length of window within which to compare signals (default: 30 s)
+* `st.neighbours`: a FieldTrip neighborhood structure indicating channel pairs to consider
+* `st.segmentlength`: length of window within which to compare signals (default: 30 s)
 
 2. signal comparison:
-* _st.metric_: pairwise operation between signals. 'correlation' (Pearson correlation), 'maxabsdiff' (maximum absolute value of difference wave)
+* `st.metric`: pairwise operation between signals. 'correlation' (Pearson correlation), 'maxabsdiff' (maximum absolute value of difference wave)
 
 3. threshold evaluation:
-* _st.thresholdvalue_: single number
-* _st.thresholddirection_: 'above', 'below' (e.g., 'above' means that **channel pairs** with _st.metric_ above _thresholdvalue_ are flagged)
-* _st.channelthreshold_: proportion of flagged **channel pairs** required to flag **channel** as artifact
+* `st.thresholdvalue`: single number
+* `st.thresholddirection`: 'above', 'below' (e.g., 'above' means that **channel pairs** with _st.metric_ above `thresholdvalue` are flagged)
+* `st.channelthreshold`: proportion of flagged **channel pairs** required to flag **channel** as artifact
 
-As an example, the _st_ part of the default 'deviant' detector has fields set as follows:
+As an example, the `st` part of the default 'deviant' detector has fields set as follows:
 
 ```
 method: 'neighbours'
@@ -231,7 +231,7 @@ my_detector_set =
     detectors: {[1×1 struct]  [1×1 struct]}
 ```
 
-### More options
+### More Options
 
 Each detector can be set up to run on particular sleep stages only:
 
