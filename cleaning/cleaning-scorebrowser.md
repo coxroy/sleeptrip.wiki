@@ -73,19 +73,31 @@ cfg_artifacts.scorebrowser_events = [fieldnames(cfg_artifacts.artifacts.raw_even
 
 # Scorebrowser Event Plotting
 
-With an `eventTable` set up (here containing two raw artifact types), plot artifacts/events as follows:
+With an `eventTable` set up (here containing two raw artifact types, and the rejection grid), plot artifacts/events as follows:
 
 ```
-
+%set up cfg for scorebrowser
 cfg=[];
-cfg.ylim=[-20 20];          %yrange
-cfg.epochlength=30;
+cfg.ylim=[-20 20];          %y-range
+cfg.epochlength=30;         %epoch length
 cfg.scoring = scoring;      %add the scoring to see each epoch's sleep stage
-
 
 cfg.events = eventTable;    %add event table
 
-st_scorebrowser(cfg, data); %call scorebrowser
+st_scorebrowser(cfg, data); %call scorebrowser with cfg and data
 ```
+This yields something as follows:
 
 [[/cleaning/artifacts_scorebrowser_basic.jpg]]
+
+Note
+
+## Event Highlighting
+
+By default, events are marked with boxes. Specify `cfg.eventhighlighting` to alter this behavior. Option 'snake' highlights the signals themselves:
+
+```
+cfg.eventhighlighting = 'snake';  %options: 'box', 'snake','snake+box'
+```
+
+[[/cleaning/artifacts_scorebrowser_snake.jpg]]
