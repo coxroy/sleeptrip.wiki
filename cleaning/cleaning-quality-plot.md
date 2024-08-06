@@ -30,9 +30,24 @@ This generates a figure that overlays information fom various grids:
 
 ## Basic
 
-Only display the basic artifacts (excluding rejected segments, spatial/temporal expansion).
+Display basic artifacts only (excluding rejected segments, spatial/temporal expansion).
 
 ```
 cfg_artifacts.style = 'basic';  
 ```
 [[/cleaning/artifacts_data_quality_basic.jpg]]
+
+## Individual Detectors
+
+Display artifacts from an individual detector by providing its name.
+
+```
+cfg_artifacts.style = 'highamp';
+```
+[[/cleaning/artifacts_data_quality_highamp.jpg]]
+
+
+```
+cfg_artifacts.style = 'lowamp';
+```
+[[/cleaning/artifacts_data_quality_lowamp.jpg]]
