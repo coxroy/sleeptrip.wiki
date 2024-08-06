@@ -4,7 +4,7 @@ A data quality plot visualizes the most important aspects of grid-based artifact
 
 [[/cleaning/artifacts_data_quality.jpg]]
 
-Various options are availabe to customize what is being plot, and add a figure title.
+Various options are availabe to customize what is being plot, and a figure title can be added.
 
 # Plot Style
 
@@ -55,10 +55,11 @@ cfg_artifacts.style = 'lowamp';
 
 # Saving
 
-Sleeptrip does not offer direct saving functionality, but Matlab has several builtin options for saving figures. In newer Matlab versions (R2020a or later), _exportgraphics_ works well.
+Sleeptrip does not offer direct functionality for saving the quality plot, but Matlab has several builtin options for saving figures. In newer Matlab versions (R2020a or later), _exportgraphics_ works well.
 
 ```
 fh=st_plot_data_quality(cfg_artifacts);     %fh: figure handle
 
 exportgraphics(fh,'test.jpg');              %see Matlab documentation for supported file formats etc.
 ```
+

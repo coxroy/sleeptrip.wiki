@@ -10,6 +10,8 @@ The often long tables of raw event start/stop times across all detectors and cha
 
 Different configuration options allow tailoring artifact handling to data properties or analysis goals.
 
+**Tip: use [**quality plots**](https://github.com/coxroy/sleeptrip/wiki/cleaning-quality-plot) to examine the effect of different settings on proportions of data labeled for repair, rejection, and so on.** 
+
 # Artifact Processing Options
 
 After running _st_run_detector_set_, set one or more new fields in `cfg_artifacts` specifying how the raw artifacts should be processed. Then pass `cfg_artifacts` to _st_process_detector_results_.
@@ -30,7 +32,7 @@ cfg_artifacts.segmentrejectthresh = 0.25;
 %process the events
 cfg_artifacts=st_process_detector_results(cfg_artifacts);
 ```
-- **If `segmentrejectthresh` is not set, it defaults to Inf, meaning no segment rejection is performed.**
+- If `segmentrejectthresh` is not set, it defaults to Inf, meaning no segment rejection is performed.
 
 By default, a grid element (channel x segment) is set to artifact when it contains > 0 s of raw artifact. Alternatively, specify `minimum_segment_coverage` to control the minimum proportion of raw artifact a grid element should contain before labeling it as artifact.
 
@@ -52,7 +54,7 @@ When a channel contains artifactual segments for a large proportion of the recor
 cfg_artifacts.badchannelthresh = 0.25;
 ```
 
-- **If `badchannelthresh` is not set, it defaults to Inf, meaning no temporal artifact expansion is performed.**
+- If `badchannelthresh` is not set, it defaults to Inf, meaning no temporal artifact expansion is performed.
 
 - only _unrejected_ segments are considered to prevent bad channel detection from being driven by segments already marked for rejection. For example, if the second half of a recording contains heavy noise across all channels (and the corresponding segments have been marked for rejection), it is usually not desirable that a `badchannelthresh` value of 0.5 results in marking the first half of the data as artifactual.
 
@@ -66,7 +68,7 @@ It may occur that a channel is not labeled as artifact for a given segment, whil
 cfg_artifacts.channelexpandthresh = 0.75;
 ```
 
-- **If `channelexpandthresh` is not set, it defaults to Inf, meaning no spatial artifact expansion is performed.**
+- If `channelexpandthresh` is not set, it defaults to Inf, meaning no spatial artifact expansion is performed.
 
 - the definition of "neighboring channels" is determined by a FieldTrip neighborhood structure. By default, SleepTrip creates a neighborhood structure from _elec_, such that each channel has at least a minimum number of neighbors (2 or 3 for high-density montages). **Therefore, it is important that channel coordinates in `elec` are correct.** Alternatively, a custom neighborhood structure can be supplied by setting `cfg_artifacts.neighbours`.
 

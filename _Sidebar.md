@@ -22,7 +22,7 @@ Cleaning
     * [data repair](https://github.com/coxroy/sleeptrip/wiki/cleaning-data-repair)
     * [data rejection/selection](https://github.com/coxroy/sleeptrip/wiki/cleaning-data-rejection-selection)
 * artifact visualization
-    * low-level
+    * [scorebrowser](https://github.com/coxroy/sleeptrip/wiki/cleaning-scorebrowser)
     * [data quality plot](https://github.com/coxroy/sleeptrip/wiki/cleaning-quality-plot)
 * independent component analysis (ICA)
 
