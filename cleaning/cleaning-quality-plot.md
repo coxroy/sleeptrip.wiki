@@ -8,15 +8,31 @@ Various options are availabe to customize what is being plot.
 
 # Plot Style
 
-## Default
+The plot style can be set by specifying `cfg_artifacts.style`.
 
-The standard plot is created as follows:
+## Full
+
+The standard plot style ("full") is created as follows.
 
 ```
 cfg_artifacts.style = 'full';           %default (may be left out)
 
 st_plot_data_quality(cfg_artifacts);
 ```
-This generates a figure that includes information fom various grids:
+
+This generates a figure that overlays information fom various grids:
+- gray: basic artifacts (= merger of all individual artifact grids)
+- red: rejected segments
+- magenta: spatial expansion
+- gold: temporal expansion (= bad channels)
 
 [[/cleaning/artifacts_data_quality_full.jpg]]
+
+## Basic
+
+Only display the basic artifacts (excluding rejected segments, spatial/temporal expansion).
+
+```
+cfg_artifacts.style = 'basic';  
+```
+[[/cleaning/artifacts_data_quality_basic.jpg]]
