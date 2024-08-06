@@ -86,18 +86,27 @@ cfg.events = eventTable;    %add event table
 
 st_scorebrowser(cfg, data); %call scorebrowser with cfg and data
 ```
-This yields something as follows:
+Depending on the epoch inspected, this results in a figure marking each different event with a box, but also a lot of overlap:
 
 [[/cleaning/artifacts_scorebrowser_basic.jpg]]
 
-Note
 
-## Event Highlighting
+## Event Marking Style
 
-By default, events are marked with boxes. Specify `cfg.eventhighlighting` to alter this behavior. Option 'snake' highlights the signals themselves:
+By default, all event types are marked with boxes. Specify `cfg.eventhighlighting` to alter this behavior. Option 'snake' highlights the signals themselves:
 
 ```
 cfg.eventhighlighting = 'snake';  %options: 'box', 'snake','snake+box'
 ```
+This results in clearer marking of when each channel shows an artifact:
 
 [[/cleaning/artifacts_scorebrowser_snake.jpg]]
+
+It is also possible to control marking style per event type by specifying `cfg.eventhighlightmapping`:
+
+```
+cfg.eventhighlightmapping = {'lowfreq','snake';'highfreq','snake';'grid_reject','box'}; %provide as Nx2 cell array
+```
+This combination of 'snake' for raw artifacts and 'box' for global events (like rejected segments) leads to improved appearance:
+
+[[/cleaning/artifacts_scorebrowser_snake_box.jpg]]
