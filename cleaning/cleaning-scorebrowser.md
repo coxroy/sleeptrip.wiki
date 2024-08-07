@@ -73,7 +73,7 @@ cfg_artifacts.scorebrowser_events = [fieldnames(cfg_artifacts.artifacts.raw_even
 
 # Scorebrowser Event Plotting
 
-With an `eventTable` set up (here containing two raw artifact types, and the rejection grid), plot artifacts/events as follows:
+With an `eventTable` set up (here containing two raw artifact types - "lowfreq" and "highfreq" - , and the rejection grid), plot artifacts/events as follows:
 
 ```
 %set up cfg for scorebrowser
@@ -86,10 +86,9 @@ cfg.events = eventTable;    %add event table
 
 st_scorebrowser(cfg, data); %call scorebrowser with cfg and data
 ```
-Depending on the epoch inspected, this results in a figure marking each different event with a box, but also a lot of overlap:
+Each event is marked by a semi-transparent rectangular box, with different event types having different colors. Note that boxes of different colors may overlap:
 
 [[/cleaning/artifacts_scorebrowser_basic.jpg]]
-
 
 ## Event Marking Style
 
@@ -98,15 +97,35 @@ By default, all event types are marked with boxes. Specify `cfg.eventhighlightin
 ```
 cfg.eventhighlighting = 'snake';  %options: 'box', 'snake','snake+box'
 ```
-This results in clearer marking of when each channel shows an artifact:
+This more clearly marks the artifactual signal parts:
 
 [[/cleaning/artifacts_scorebrowser_snake.jpg]]
 
-It is also possible to control marking style per event type by specifying `cfg.eventhighlightmapping`:
+Different event types can be marked differently. For example, it may be desirable to mark raw artifacts using 'snake' but global events (like rejected segments) using 'box'. Control marking style per event type by specifying `cfg.eventhighlightmapping`:
 
 ```
-cfg.eventhighlightmapping = {'lowfreq','snake';'highfreq','snake';'grid_reject','box'}; %provide as Nx2 cell array
+%provide as Nx2 cell array
+cfg.eventhighlightmapping = {'lowfreq','snake';'highfreq','snake';'grid_reject','box'}; 
 ```
-This combination of 'snake' for raw artifacts and 'box' for global events (like rejected segments) leads to improved appearance:
+This better separates the raw artifacts from the rejected sements:
 
 [[/cleaning/artifacts_scorebrowser_snake_box.jpg]]
+
+## Event Colors
+
+Default colors are assigned to each unique event type. Specify a custom color palette using `cfg.eventcolors`:
+
+```
+%Nx3 RGB color matrix of the different N events types as (alphabetically) ordered by matlab 'unique' function
+
+cfg.eventcolors = colorcube(length(unique(eventTable.event)))
+```
+For more control, each event type can be assigned a specific color using `cfg.eventcolormapping`:
+```
+%provide as Nx2 cell array
+cfg.eventcolormapping = {'lowfreq',[1 1 0];'highfreq',[0 1 1];'grid_reject',[1 0 0]};
+``` 
+Combined with the `cfg.eventhighlightmapping` setting used above, this allows consistently labeling different event types:
+
+[[/cleaning/artifacts_scorebrowser_custom_colors.jpg]]
+
