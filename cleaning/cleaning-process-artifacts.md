@@ -10,7 +10,7 @@ The often long tables of raw event start/stop times across all detectors and cha
 
 Different configuration options allow tailoring artifact handling to data properties or analysis goals.
 
-**Tip: use [**quality plots**](https://github.com/coxroy/sleeptrip/wiki/cleaning-quality-plot) to examine the effect of different settings on proportions of data labeled for repair, rejection, and so on.** 
+**Tip: use [**data quality plots**](https://github.com/coxroy/sleeptrip/wiki/cleaning-quality-plot) to examine the effect of different settings on proportions of data labeled for repair, rejection, and so on.** 
 
 # Artifact Processing Options
 

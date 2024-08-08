@@ -1,4 +1,3 @@
-# Background
 SleepTrip offers a set of functions for automated data cleaning (artifact detection and repair) along with visualization options. Key functionality includes:
 
 * channel-wise detection of various artifact types encountered in sleep EEG
@@ -53,3 +52,4 @@ ICA is another useful technique for reducing recurring or repetitive artifacts s
 
 ICA should typically be performed prior to regular artifact detection and data repair.
 
+[[/cleaning/artifacts_ICA.jpg]]
