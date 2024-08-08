@@ -24,7 +24,8 @@ Cleaning
 * artifact visualization
     * [scorebrowser](https://github.com/coxroy/sleeptrip/wiki/cleaning-scorebrowser)
     * [data quality plot](https://github.com/coxroy/sleeptrip/wiki/cleaning-quality-plot)
-* independent component analysis (ICA)
+* Independent Component Analysis (ICA)
+    * [ICA decomposition](https://github.com/coxroy/sleeptrip/wiki/cleaning-ICA)
 
 Scorebrowser
 
