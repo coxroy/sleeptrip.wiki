@@ -2,9 +2,14 @@ Independent Component Analysis (ICA) can be performed using _st_run_ica_. This f
 
 - _st_run_ica_ only performs the **decomposition** into components: it does not **remove** any components (artifactual or otherwise). See [**component removal**](https://github.com/coxroy/sleeptrip/wiki/cleaning-component-removal)
 
-- when including ICA in the cleaning pipeline, it is recommended to perform ICA-based cleaning first, i.e. **before** regular artifact detection and data repair. The rationale for this is that:
-1. segment-wise data repair alters the data rank of each segment, which is ill-suited for subsequent ICA
-2. by reducing the presence of certain artifacts (e.g., ocular), data repair makes it less likely that such artifacts will end up in separable component(s) with subsequent ICA
+- when including ICA in the cleaning pipeline, it is recommended to perform ICA-based cleaning first, i.e. **before** regular artifact detection and data repair. The rationale behind this is:
+1. segment-wise data repair alters the data rank of each segment, making the data less suitable for subsequent ICA (which assumes stable statistical properties and data rank)
+2. by reducing the presence of certain artifacts (e.g., ocular), data repair makes it less likely that such artifacts will end up in separable component(s) during subsequent ICA
+
+There exists a large body of work on the theory, maths, and practice of ICA. Consult some of these external resources to get started (and beware the typical focus on wake/task-based EEG):
+- [FieldTrip ICA tutorial](https://www.fieldtriptoolbox.org/tutorial/ica_artifact_cleaning/)
+- [EEGLAB ICA introduction](https://eeglab.org/tutorials/06_RejectArtifacts/RunICA.html)
+- [EEGLAB ICA background](https://eeglab.org/tutorials/ConceptsGuide/ICA_background.html)
 
 [[/cleaning/artifacts_ICA.jpg]]
 

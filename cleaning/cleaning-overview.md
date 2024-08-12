@@ -9,6 +9,8 @@ SleepTrip offers a set of functions for automated data cleaning (artifact detect
 
 In addition, SleepTrip includes Independent Component Analysis (ICA) optimized for sleep EEG.
 
+These cleaning tools are also described in [this paper](https://doi.org/10.3389/fninf.2024.1415512).
+
 # Overview
 Below follows a brief overview of SleepTrip's main cleaning components. Consult other wiki pages for more detail.
 
@@ -53,6 +55,5 @@ ICA is another useful technique for reducing recurring or repetitive artifacts s
     - prevent ICA from allocating valuable components to extremely noisy data segments or channels. To this end, the data supplied to the ICA algorithm undergoes some pre-cleaning by using default detectors to a) identify and interpolate anomalous channels and b) identify and remove noisy segments from the data.
     - classify returned component using the IClabel functionality (Pion-Tonachini et al., 2019) along with classification probabilities
 2. [**component removal**](https://github.com/coxroy/sleeptrip/wiki/cleaning-component-removal)
-
-**Note that selection of components for removal is still manual.**
+Use FieldTrip functions to identify components for removal and subtract them from the data. Note that selection of components for removal is still manual.
 
