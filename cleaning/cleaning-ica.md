@@ -1,8 +1,10 @@
 Independent Component Analysis (ICA) can be performed using _st_run_ica_. This function takes `cfg` and `data` as inputs. Outputs are `comp` (FieldTrip component structure) and `comp_probs` (IClabel-derived probability table of component identities).
 
-- _st_run_ica_ only performs the **decomposition** into components: it does not **remove** any components (artifactual or otherwise).
+- _st_run_ica_ only performs the **decomposition** into components: it does not **remove** any components (artifactual or otherwise). See [**component removal**](https://github.com/coxroy/sleeptrip/wiki/cleaning-component-removal)
 
-- when including ICA in the cleaning pipeline, it is recommended to perform ICA-based cleaning first, i.e. **before** regular artifact detection and data repair. The reason is that segment-wise data repair alters the data rank of each segment, as well as the statistical properties of each channel, likely making already repaired data ill-suited for ICA.
+- when including ICA in the cleaning pipeline, it is recommended to perform ICA-based cleaning first, i.e. **before** regular artifact detection and data repair. The rationale for this is that:
+1. segment-wise data repair alters the data rank of each segment, which is ill-suited for subsequent ICA
+2. by reducing the presence of certain artifacts (e.g., ocular), data repair makes it less likely that such artifacts will end up in separable component(s) with subsequent ICA
 
 [[/cleaning/artifacts_ICA.jpg]]
 

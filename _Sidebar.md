@@ -26,6 +26,7 @@ Cleaning
     * [data quality plot](https://github.com/coxroy/sleeptrip/wiki/cleaning-quality-plot)
 * Independent Component Analysis (ICA)
     * [ICA decomposition](https://github.com/coxroy/sleeptrip/wiki/cleaning-ICA)
+    * [component removal](https://github.com/coxroy/sleeptrip/wiki/cleaning-component-removal)
 
 Scorebrowser
 
