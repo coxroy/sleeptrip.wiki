@@ -1,6 +1,6 @@
-# The SleepTrip *data* structure
+# The SleepTrip/FieldTrip *data* structure
 
-SleepTrip/FieldTrip holds EEG and/or other physiological signals in a Matlab structure (often called _data_) with specific properties. _data_ can be continuous or trial-based, but is kept continuous for most sleep analyses.
+SleepTrip/FieldTrip holds EEG and/or other physiological signals in a Matlab structure typically called _data_. _data_ can be continuous or trial-based, but is kept continuous for most sleep analyses.
 
 _data_ typically looks something like this (here, 11 channels of continuous data):
 ```
@@ -16,8 +16,8 @@ _data_ typically looks something like this (here, 11 channels of continuous data
           label: {11×1 cell}        %channel labels/names
 ```
 Notes:
-* _data_ typically does not contain events/markers/annotations. Such information needs to be read in and processed separately.
-* _data_ typically does not contain electrode/channel information (including coordinates). This too has to be handled separately. 
+* _data_ does not contain events/markers/annotations. Such information needs to be read in and processed separately.
+* _data_ does not contain electrode/channel information (including coordinates). This too has to be handled separately. 
 * _data_ does not accommodate different sample rates for different channels (as sometimes seen in e.g. EDF files)
 
 # Reading data from file
